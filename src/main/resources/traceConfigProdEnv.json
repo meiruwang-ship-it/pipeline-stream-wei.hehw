@@ -1,0 +1,7 @@
+{
+
+  "kafka_trace_topic_high": "map_poi.trace_high_priority_big",
+  "kafka_trace_server": "di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_to_poi_platform_server": "di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_to_poi_platform": "pipeline_to_poi_platform"
+}

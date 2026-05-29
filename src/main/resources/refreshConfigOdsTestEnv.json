@@ -1,0 +1,15 @@
+{
+  "kafka_output_cluster": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+  "kafka_output_topic_low": "map_poi.ods_low_priority_test",
+  "kafka_output_topic_mid": "map_poi.ods_middle_priority_test",
+  "kafka_output_topic_high": "map_poi.ods_high_priority_test",
+  "kafka_output_topic_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+
+  "hbase_security_authentication": "hbase_security_authentication",
+  "hbase_security_user": "hbase_security_user",
+  "hbase_security_passwd": "YgjKe5lvf6kR",
+  "hbase_zookeeper_quorum": "hbase_zookeeper_quorum",
+  "hbase_zookeeper_znode_parent": "hbase_zookeeper_znode_parent",
+  "hbase_table_ods": "TEST:map_poi__ods",
+  "hbase_pp_table": "TEST:map_poi__pp_layer"
+}

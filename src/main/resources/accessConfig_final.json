@@ -1,0 +1,25 @@
+{
+  "kafka_input_cluster": "di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_max_poll_records_low": "20",
+  "kafka_input_topic_low": "map_poi_access",
+  "kafka_input_max_poll_records_mid": "20",
+  "kafka_input_topic_mid": "map_poi.access_middle_priority",
+  "kafka_input_max_poll_records_high": "20",
+  "kafka_input_topic_high": "map_poi.access_high_priority",
+  "kafka_input_topic_group_id": "access",
+  "kafka_input_topic_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+
+  "kafka_output_cluster": "di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_output_topic_low": "map_poi.ods_low_priority",
+  "kafka_output_topic_mid": "map_poi.ods_middle_priority",
+  "kafka_output_topic_high": "map_poi.ods_high_priority",
+  "kafka_output_topic_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+
+
+  "hbase_security_authentication": "hbase_security_authentication",
+  "hbase_security_user": "hbase_security_user",
+  "hbase_security_passwd": "YgjKe5lvf6kR",
+  "hbase_zookeeper_quorum": "hbase_zookeeper_quorum",
+  "hbase_zookeeper_znode_parent": "hbase_zookeeper_znode_parent",
+  "hbase_table_ods": "MAP:map_poi__ods"
+}

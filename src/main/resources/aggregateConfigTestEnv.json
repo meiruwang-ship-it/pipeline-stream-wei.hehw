@@ -1,0 +1,83 @@
+{
+
+  "kafka_security_protocol": "SASL_PLAINTEXT",
+  "kafka_sasl_mechanism": "PLAIN",
+  "kafka_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+
+  "kafka_input_control_bootstrap_servers_high": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+  "kafka_input_control_topic_high": "map_poi.control_high_priority_test",
+  "kafka_input_control_cg_high": "map_doi_data_ingest_test_group",
+  "kafka_input_control_max_poll_records_high": "20",
+
+  "kafka_input_control_bootstrap_servers_mid": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+  "kafka_input_control_topic_mid": "map_poi.control_mid_priority_test",
+  "kafka_input_control_cg_mid": "map_doi_data_ingest_test_group",
+  "kafka_input_control_max_poll_records_mid": "20",
+
+  "kafka_input_control_bootstrap_servers_low": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+  "kafka_input_control_topic_low": "map_poi.control_low_priority_test",
+  "kafka_input_control_cg_low": "map_doi_data_ingest_test_group",
+  "kafka_input_control_max_poll_records_low": "20",
+
+  "kafka_input_extent_bootstrap_servers": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+  "kafka_input_extent_topic": "pipeline_std_extent_output",
+  "kafka_input_extent_cg": "map_doi_data_ingest_test_group",
+  "kafka_input_extent_max_poll_records": "20",
+
+
+  "kafka_output_bootstrap_servers": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+  "kafka_output_topic_low": "map_poi.aggregate_low_priority_test",
+  "kafka_output_topic_mid": "map_poi.aggregate_mid_priority_test",
+  "kafka_output_topic_high": "map_poi.aggregate_high_priority_test",
+  "kafka_output_topic_extent": "pipeline_aggregate_extent_output_test",
+  "kafka_output_user": "map_poi",
+  "kafka_output_passwd": "kafka_output_passwd",
+
+  "access_kafka_input_cluster": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+  "access_kafka_input_topic_low": "map_poi_access_test",
+  "access_kafka_input_topic_mid": "map_poi.access_middle_priority_test",
+  "access_kafka_input_topic_high": "map_poi.access_high_priority_test",
+  "access_kafka_input_topic_group_id": "map_poi_pipeline_test",
+  "access_kafka_input_topic_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+
+  "kafka_trace_topic_high": "map_poi.trace_high_priority_test",
+  "kafka_trace_server": "di-kafkatest01-bg0-bootstrap01-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-telin-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-telin-sg.data-infra.shopee.io:9093",
+
+  "hbase_security_authentication": "hbase_security_authentication",
+  "hbase_security_user": "hbase_security_user",
+  "hbase_security_passwd": "1qYevsICJePB",
+  "hbase_zookeeper_quorum": "hbase_zookeeper_quorum",
+  "hbase_zookeeper_znode_parent": "hbase_zookeeper_znode_parent",
+  "hbase_table": "TEST:map_poi__pp_layer",
+
+  "es_user": "elastic",
+  "es_passwd": "igl4he8qlT42",
+  "es_domain": "portal-map-poi-es-prod-k8s-es.data-infra.shopee.io",
+  "es_port": 80,
+
+  "es_index_id": "map_pipeline_index_new",
+  "es_index_ph": "map_pipeline_index_ph",
+  "es_index_ph_risk": "map_pipeline_index_ph_risk",
+  "es_index_th": "map_pipeline_index_th",
+  "es_index_vn": "map_pipeline_index_vn",
+  "es_index_my": "map_pipeline_index_my_test",
+  "es_index_br": "map_pipeline_index_br_test",
+  "es_index_tw": "map_pipeline_index_tw_test",
+  "es_index_sg": "map_pipeline_index_sg_test",
+  "es_geo_distance": "es_geo_distance",
+  "es_recall_size": 30,
+
+  "enable_vector": false,
+  "enable_vector_region": {
+    "ID": true,
+    "MY": false,
+    "TH": false,
+    "VN": true,
+    "PH": false
+  },
+
+  "sim_domain": "sim_domain",
+  "sim_threshold": 0.8,
+  "enable_udf_trace": false,
+  "bypass_udf_model": true
+}

@@ -1,0 +1,482 @@
+
+PUT map_pipeline_index_new
+{
+  "mappings" : {
+  "_routing" : {
+    "required" : true
+  },
+  "properties" : {
+    "address" : {
+      "properties" : {
+        "admin" : {
+          "type" : "keyword"
+        },
+        "admin_division_1" : {
+          "type" : "keyword"
+        },
+        "admin_division_2" : {
+          "type" : "keyword"
+        },
+        "admin_division_3" : {
+          "type" : "keyword"
+        },
+        "admin_division_4" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "admin_division_5" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "block" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "country" : {
+          "type" : "keyword"
+        },
+        "formatted_address" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "gang_name" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "gang_number" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "house_number" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "similarity" : "scripted_tf"
+        },
+        "jalan_name" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "jalan_number" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "partial_formatted_address" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "poi_name" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "search_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "search_analyzer",
+          "similarity" : "scripted_tf"
+        },
+        "rt" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "similarity" : "scripted_tf"
+        },
+        "rw" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "similarity" : "scripted_tf"
+        },
+        "zipcode" : {
+          "type" : "text",
+          "fields" : {
+            "norm" : {
+              "type" : "text",
+              "analyzer" : "extra_analyzer",
+              "similarity" : "norm_boolean"
+            }
+          },
+          "analyzer" : "extra_analyzer",
+          "similarity" : "scripted_tf"
+        }
+      }
+    },
+    "info" : {
+      "properties" : {
+        "location_confidence" : {
+          "type" : "keyword"
+        },
+        "place_id" : {
+          "type" : "keyword"
+        },
+        "source" : {
+          "type" : "keyword"
+        }
+      }
+    },
+    "message" : {
+      "type" : "text"
+    },
+    "place_id" : {
+      "type" : "text",
+      "fields" : {
+        "keyword" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        }
+      }
+    }
+  }
+},
+ "settings" : {
+"index" : {
+  "refresh_interval":"10s",
+  "number_of_shards" : "20",
+  "number_of_replicas" : "3",
+  "similarity" : {
+    "norm_boolean" : {
+      "type" : "scripted",
+      "script" : {
+        "source" : "double tf_norm = doc.freq / doc.length; return query.boost * tf_norm;"
+      }
+    },
+    "scripted_tf" : {
+      "type" : "scripted",
+      "script" : {
+        "source" : "double k1=1.2; double b=0.75; double tf_norm = (doc.freq * (k1 + 1)) / (doc.freq + k1 * (1 - b + b * doc.length /( field.sumTotalTermFreq/field.docCount))); return query.boost * tf_norm;"
+      }
+    }
+  },
+  "analysis" : {
+    "filter" : {
+      "english_synonym_filter" : {
+        "type" : "synonym",
+        "expand" : "true",
+        "synonyms" : [
+          "south east=>tenggara",
+          "south=>selatan",
+          "west=>barat",
+          "east=>timur",
+          "central,pusat=>tengah",
+          "islands=>kepulauan",
+          "city=>kota",
+          "regency,kab=>kabupaten"
+        ]
+      },
+      "usual_stop_filter" : {
+        "type" : "stop",
+        "stopwords" : [
+          "provinsi",
+          "province",
+          "prov",
+          "provinsi",
+          "district",
+          "no",
+          "rt",
+          "rw",
+          "unnamed",
+          "road",
+          "jalan",
+          "jl",
+          "jln",
+          "gang",
+          "gg",
+          "matan",
+          "kec",
+          "kecamatan",
+          "dki",
+          "sub-district",
+          "unnamed road",
+          "daerah khusus ibukota",
+          "special region of",
+          "daerah istimewa",
+          "indonesia",
+          "di",
+          "&",
+          "kel",
+          "kelurahan",
+          "blok",
+          "blk",
+          "block",
+          "matan",
+          "raya",
+          "lt",
+          "lantai"
+        ]
+      },
+      "roman_synonym_filter" : {
+        "type" : "synonym",
+        "synonyms" : [
+          "i=>1",
+          "xxvi=>26",
+          "ii=>2",
+          "xxvii=>27",
+          "iii=>3",
+          "xxviii=>28",
+          "iv=>4",
+          "v=>5",
+          "vi=>6",
+          "vii=>7",
+          "viii=>8",
+          "ix=>9",
+          "x=>10",
+          "xxxvv=>35",
+          "xi=>11",
+          "xxxvi=>36",
+          "xii=>12",
+          "xxxvii=>37",
+          "xiii=>13",
+          "xxxviii=>38",
+          "xiv=>14",
+          "xxxix=>39",
+          "xv=>15",
+          "xl=>40",
+          "xvi=>16",
+          "xli=>41",
+          "xvii=>17",
+          "xlii=>42",
+          "xviii=>18",
+          "xliii=>43",
+          "xix=>19",
+          "xliv=>44",
+          "xx=>20",
+          "xlv=>45",
+          "xxi=>21",
+          "xlvi=>46",
+          "xxii=>22",
+          "xlvii=>47",
+          "xxiii=>23",
+          "xlviii=>48",
+          "xxiv=>24",
+          "xlix=>49",
+          "xxv=>25",
+          "01=>1",
+          "02=>2",
+          "03=>3",
+          "04=>4",
+          "05=>5",
+          "06=>6",
+          "07=>7",
+          "08=>8",
+          "09=>9",
+          "001=>1",
+          "002=>2",
+          "003=>3",
+          "004=>4",
+          "005=>5",
+          "006=>6",
+          "007=>7",
+          "008=>8",
+          "009=>9"
+        ]
+      },
+      "abbrev_synonym_filter" : {
+        "type" : "synonym",
+        "expand" : "true",
+        "synonyms" : [
+          "bar,kulon=>barat",
+          "tim,wetan=>timur",
+          "sel=>selatan",
+          "sumatera=>sumatra",
+          "kab=>kabupaten",
+          "ps=>pasar",
+          "kab=>kabupaten",
+          "kp=>kampung",
+          "bks=>bekasi",
+          "jkt=>jakarta",
+          "tj,tg=>tanjung",
+          "kr=>karang",
+          "komp=>komplek",
+          "h=>haji",
+          "s=>semper",
+          "kh=>kyai haji",
+          "prof=>professor",
+          "m,moh,mohammad=>muhammad",
+          "jend=>jenderal",
+          "ir=>insinyur",
+          "tmp=>taman makam pahlawan",
+          "padangsambian=>padang sambian",
+          "tamansari=>taman sari",
+          "tapaktuan=>tapak tuan",
+          "pp=>pulau pulau",
+          "p=>pulau",
+          "perk=>perkebunan",
+          "gn,g=>gunung",
+          "sby=>surabaya",
+          "pd,pdk=>pondok",
+          "jogja=>yogyakarta",
+          "kb=>kebon",
+          "klp=>kelapa",
+          "kby=>kebayoran",
+          "cemp=>cempaka",
+          "tlk=>teluk",
+          "komp,komplek=>kompleks",
+          "prpt,perempatan=>prapatan",
+          "jend,jenderal=>jendral",
+          "dr,doctor,dokter=>doktor",
+          "jemb=>jembatan",
+          "bend=>bendungan",
+          "lkr=>lingkar",
+          "lrg,lor=>lorong",
+          "wr=>warung",
+          "a=>ahmad",
+          "lap=>lapangan",
+          "st=>stasiun",
+          "r dengklok=>rengasdengklok",
+          "kw=>kawasan",
+          "kol=>kolonel",
+          "radjiman=>rajiman",
+          "dg=>daeng",
+          "ktr=>kantor",
+          "simp=>simpang",
+          "soetomo=>sutomo",
+          "dlm=>dalam",
+          "apart,aprt,apt,aprtm=>apartemen",
+          "rmh=>rumah",
+          "rm=>rumah makan",
+          "resto,restoran=>restaurant",
+          "ds=>desa",
+          "perum=>perumahan",
+          "rs=>rumah sakit",
+          "jakpus=>jakarta pusat",
+          "benhil=>bendungan hilir",
+          "tangsel=>tangerang selatan",
+          "twr=>tower",
+          "gd=>gedung",
+          "kos=>kost"
+        ]
+      }
+    },
+    "char_filter" : {
+      "replace_dot" : {
+        "pattern" : "\\.",
+        "type" : "pattern_replace",
+        "replacement" : " "
+      }
+    },
+    "normalizer" : {
+      "lower_normalizer" : {
+        "filter" : [
+          "lowercase",
+          "asciifolding"
+        ],
+        "type" : "custom",
+        "char_filter" : [ ]
+      }
+    },
+    "analyzer" : {
+      "extra_analyzer" : {
+        "filter" : [
+          "lowercase",
+          "asciifolding"
+        ],
+        "type" : "custom",
+        "tokenizer" : "standard"
+      },
+      "search_analyzer" : {
+        "filter" : [
+          "asciifolding",
+          "lowercase",
+          "usual_stop_filter",
+          "roman_synonym_filter",
+          "english_synonym_filter",
+          "abbrev_synonym_filter",
+          "unique"
+        ],
+        "char_filter" : [
+          "replace_dot"
+        ],
+        "type" : "custom",
+        "tokenizer" : "standard"
+      }
+    }
+  }
+}
+}
+}

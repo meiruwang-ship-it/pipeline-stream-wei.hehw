@@ -1,0 +1,46 @@
+[
+  {
+    "taskId":"137890",
+    "project": "map_poi",
+    "owner": "lipeng@shopee.com",
+    "hbaseEnvironment": "test",
+    "hbaseTableName": "TEST:map_poi__pp_index_relationship",
+    "hbaseTableColumnsMap": {
+      "r:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "ROW:STRING",
+    "hiveSchemaName": "dev_map_poi",
+    "hiveTableName": "ods_pipeline_pp2index_relationship_daily",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  },
+  {
+    "taskId":"137955",
+    "project": "map_poi",
+    "owner": "lipeng@shopee.com",
+    "hbaseEnvironment": "production",
+    "hbaseTableName": "MAP:map_poi__pp_index_relationship",
+    "hbaseTableColumnsMap": {
+      "r:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "ROW:STRING",
+    "hiveSchemaName": "map_poi",
+    "hiveTableName": "ods_pipeline_pp2index_relationship_daily",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "kafka_input_cluster": "kafka_input_cluster",
+  "kafka_input_topic_low": "kafka_input_topic_low",
+  "kafka_input_topic_mid": "kafka_input_topic_mid",
+  "kafka_input_topic_high": "kafka_input_topic_high",
+  "kafka_input_user": "kafka_input_user",
+  "kafka_input_passwd": "kafka_input_passwd",
+
+  "kafka_output_cluster": "kafka_output_cluster",
+  "kafka_output_topic_low": "kafka_output_topic_low",
+  "kafka_output_topic_mid": "kafka_output_topic_mid",
+  "kafka_output_topic_high": "kafka_output_topic_high",
+  "kafka_output_user": "kafka_output_user",
+  "kafka_output_passwd": "kafka_output_passwd",
+
+  "hbase_security_authentication": "hbase_security_authentication",
+  "hbase_security_user": "hbase_security_user",
+  "hbase_security_passwd": "hbase_security_passwd",
+  "hbase_zookeeper_quorum": "hbase_zookeeper_quorum",
+  "hbase_zookeeper_znode_parent": "hbase_zookeeper_znode_parent",
+  "hbase_table": "hbase_table",
+
+  "es_domain": "es_domain",
+  "es_index": "es_index",
+  "es_geo_distance": "es_geo_distance",
+  "es_recall_size": 50,
+
+  "sim_domain": "sim_domain",
+  "sim_threshold": 0.8
+
+}

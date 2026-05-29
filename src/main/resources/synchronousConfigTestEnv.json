@@ -1,0 +1,68 @@
+{
+  "kafka_security_protocol": "SASL_PLAINTEXT",
+  "kafka_sasl_mechanism": "PLAIN",
+  "kafka_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+
+  "kafka_need_update_to_es_bootstrap_servers": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_need_update_to_es_topic": "map_poi.pipeline_to_search_high_priority_test",
+  "kafka_need_update_to_es_cg": "map_poi_data_ingest_test_group_v1",
+
+  "es_host": "portal-map-poi-es-prod-k8s-es.data-infra.shopee.io",
+  "es_port": 80,
+  "es_username": "elastic",
+  "es_password": "igl4he8qlT42",
+  "default_prefix": "map_poi_platform",
+  "bulk_flush_max_actions": 1000,
+  "bulk_flush_interval": 1000,
+  "bulk_flush_max_size_mb": 50,
+  "es_index_name_for_region": {
+    "id": "map_poi_platform_id_index",
+    "th": "map_poi_platform_th_index",
+    "vn": "map_poi_platform_vn_index",
+    "ph": "map_poi_platform_ph_index",
+    "my": "map_poi_platform_my_index",
+    "br": "map_poi_platform_br_index",
+    "tw": "map_poi_platform_tw_index",
+    "sg": "map_poi_platform_sg_index"
+  },
+
+  "es_pp_name_for_region": {
+    "id": "map_poi_platform_id_pp",
+    "th": "map_poi_platform_th_pp",
+    "vn": "map_poi_platform_vn_pp",
+    "ph": "map_poi_platform_ph_pp",
+    "my": "map_poi_platform_my_pp",
+    "br": "map_poi_platform_br_pp",
+    "tw": "map_poi_platform_tw_pp",
+    "sg": "map_poi_platform_sg_pp"
+  },
+
+  "hbase_zookeeper_quorum": "hbase937.prod.data-infra.shopee.io,hbase938.prod.data-infra.shopee.io,hbase939.prod.data-infra.shopee.io",
+  "hbase_zookeeper_znode_parent": "/shopee-hbase",
+  "hbase_security_authentication": "DIGEST",
+  "hbase_password": "1qYevsICJePB",
+  "hbase_split_table_enable": true,
+  "hbase_columnfamily": "s",
+  "hbase_column": "info",
+  "hbase_index_table_name": "MAP:map_poi__index",
+  "hbase_index_table_name_for_region": {
+    "id": "MAP:map_poi__index_id",
+    "my": "MAP:map_poi__index_my",
+    "th": "MAP:map_poi__index_th",
+    "ph": "MAP:map_poi__index_ph",
+    "vn": "MAP:map_poi__index_vn",
+    "tw": "MAP:map_poi__index_tw",
+    "br": "MAP:map_poi__index_br",
+    "sg": "MAP:map_poi__index_sg"
+  },
+  "hbase_pp_table_name_for_region": {
+    "id": "MAP:map_poi__pp_layer_id",
+    "my": "MAP:map_poi__pp_layer_my",
+    "th": "MAP:map_poi__pp_layer_th",
+    "ph": "MAP:map_poi__pp_layer_ph",
+    "vn": "MAP:map_poi__pp_layer_vn",
+    "tw": "MAP:map_poi__pp_layer_tw",
+    "br": "MAP:map_poi__pp_layer_br",
+    "sg": "MAP:map_poi__pp_layer_sg"
+  }
+}

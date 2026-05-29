@@ -1,0 +1,1 @@
+"""Access Kafka producer package."""

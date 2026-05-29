@@ -1,0 +1,54 @@
+CREATE EXTERNAL TABLE `dev_map_poi.app_pipeline_parse_map_poi_index_hourly`(
+  `index_id` string,
+  `distributionState` string,
+  `processTime` bigint,
+  `is_deleted` boolean,
+  `place_type` int,
+  `extra_info` map<string,string>,
+  `common_info` struct<confidence:int,copyright:boolean,source_name:string,source_version:string>,
+  `poi_info` struct<name_info:struct<name:map<string,string>,alias_name:array<struct<value:string,lang_code:string>>>,category:struct<value:string,code:string>>,
+  `address_info` struct<formatted_address:map<string,string>,partial_formatted_address:map<string,string>,alias_formatted_address:array<struct<value:string,lang_code:string>>,address_component:struct<area_info:map<string,map<string,struct<value:string,lang_code:string,area_number:string,tag:string>>>,street_info:map<string,map<string,struct<value:string,lang_code:string,street_number:string,tag:string>>>,building_number:string,house_number:string,floor_number:string,room_number:string,others:map<string,string>>,raw_address:array<struct<value:string,lang_code:string>>>,
+  `admin_info` struct<zipcode:array<string>,admin_division:struct<region:string,admin_division_1:struct<value:string>,admin_division_2:struct<value:string>,admin_division_3:struct<value:string>,admin_division_4:struct<value:string>,admin_division_5:struct<value:string>,admin_division_6:struct<value:string>,admin_division_7:struct<value:string>,admin_division_8:struct<value:string>>>,
+  `location_info` struct<center:struct<confidence:int,lat:double,lon:double>,geometry:string>,
+  `debug_info` struct<trace_id:array<string>,health_check:array<string>,ctime:bigint,mtime:bigint,message_type:string,version:string>)
+PARTITIONED BY (
+  `grass_date` string,
+  `hour` string,
+  `region` string)
+ROW FORMAT SERDE
+  'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe'
+STORED AS INPUTFORMAT
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat'
+OUTPUTFORMAT
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat'
+LOCATION
+  'hdfs://R2/projects/map_poi/hive/dev_map_poi/app_pipeline_parse_map_poi_index_hourly';
+
+
+CREATE EXTERNAL TABLE IF NOT EXISTS `map_poi.app_pipeline_parse_map_poi_index_hourly`(
+  `index_id` string,
+  `distributionState` string,
+  `processTime` bigint,
+  `is_deleted` boolean,
+  `place_type` int,
+  `extra_info` map<string,string>,
+  `common_info` struct<confidence:int,copyright:boolean,source_name:string,source_version:string>,
+  `poi_info` struct<name_info:struct<name:map<string,string>,alias_name:array<struct<value:string,lang_code:string>>>,category:struct<value:string,code:string>>,
+  `address_info` struct<formatted_address:map<string,string>,partial_formatted_address:map<string,string>,alias_formatted_address:array<struct<value:string,lang_code:string>>,address_component:struct<area_info:map<string,map<string,struct<value:string,lang_code:string,area_number:string,tag:string>>>,street_info:map<string,map<string,struct<value:string,lang_code:string,street_number:string,tag:string>>>,building_number:string,house_number:string,floor_number:string,room_number:string,others:map<string,string>>,raw_address:array<struct<value:string,lang_code:string>>>,
+  `admin_info` struct<zipcode:array<string>,admin_division:struct<region:string,admin_division_1:struct<value:string>,admin_division_2:struct<value:string>,admin_division_3:struct<value:string>,admin_division_4:struct<value:string>,admin_division_5:struct<value:string>,admin_division_6:struct<value:string>,admin_division_7:struct<value:string>,admin_division_8:struct<value:string>>>,
+  `location_info` struct<center:struct<confidence:int,lat:double,lon:double>,geometry:string>,
+  `debug_info` struct<trace_id:array<string>,health_check:array<string>,ctime:bigint,mtime:bigint,message_type:string,version:string>)
+PARTITIONED BY (
+  `grass_date` string,
+  `hour` string,
+  `region` string)
+ROW FORMAT SERDE
+  'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe'
+STORED AS INPUTFORMAT
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat'
+OUTPUTFORMAT
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat'
+LOCATION
+  'hdfs://R2/projects/map_poi/hive/map_poi/app_pipeline_parse_map_poi_index_hourly';
+
+

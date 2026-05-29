@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task_type": "datasuite_presto_readonly_check",
+  "target_url": "https://datasuite.shopee.io/studio",
+  "folder": "Manual Tasks/wei.hehw/hermes/",
+  "task_name": "check_new_source_access_20260514",
+  "table_name": "map_poi.actual_table_name",
+  "region": "SG",
+  "grass_date": "2026-05-13",
+  "sample_limit": 10,
+  "allow_execute": true,
+  "result_path": ".agent_handoff/results/check_new_source_access_20260514_result.md",
+  "queries": [
+    {
+      "name": "describe_table",
+      "sql": "DESCRIBE map_poi.actual_table_name;"
+    },
+    {
+      "name": "sample_rows",
+      "sql": "SELECT *\nFROM map_poi.actual_table_name\nWHERE region = 'SG'\n  AND grass_date = '2026-05-13'\nLIMIT 10;"
+    }
+  ]
+}

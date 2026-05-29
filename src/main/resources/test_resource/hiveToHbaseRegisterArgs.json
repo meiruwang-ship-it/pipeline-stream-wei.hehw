@@ -1,0 +1,20 @@
+[{
+  "hbaseColumnFamilyName": <string>,
+  "hbaseDataTtl": <int>,
+  "hbaseEnvironment": "test",
+  "hbaseIsSensitiveData": false,
+  "hbaseRowKeyColumns": [<comma-separated string>],
+  "hbaseRowKeyMultipleColumnsDelimiter": ":",
+  "hbaseTableName": <string>,
+  "hbaseTablePermission": "Read",
+  "hbaseTableUsername": "data_datahub",
+  "hbaseTeam": <string>,
+  "hiveMarkerName": <string, optional>,
+  "hiveSchemaName": <string>,
+  "hiveSelectAllColumns": <boolean>,
+  "hiveTableColumns":[<comma-separated string>],
+  "hiveTableName": <string>,
+  "scheduleTime": <string>,
+  "taskPermanent": true,
+  "frequency": "DAILY"
+}]

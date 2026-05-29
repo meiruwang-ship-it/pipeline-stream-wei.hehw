@@ -1,0 +1,107 @@
+version: 1
+generated_from_repo_state: "2026-05-15"
+intermediate_layer:
+  path_template: "hdfs://R2/projects/map_poi/hive/dev_map_poi/stream_pipeline_ods_tmp_3/region=<REGION>/source=<SOURCE>/grass_date=<DATE>"
+  required_fields:
+    - content_str
+    - source
+    - region
+    - grass_date
+  optional_fields:
+    - full_raw_address
+    - unique_id
+kafka:
+  test_topic: map_poi_access_test
+  prod_topic: map_poi_access
+producer_modes:
+  routine:
+    description: "Formal scheduled producer for recurring sends"
+  non_routine:
+    description: "Ad-hoc or special replay / repair producer"
+regions:
+  BR:
+    preprocess:
+      user: access_tools/preprocess/src/access_preprocess/br/br_user_preprocess_insert.py
+      google: access_tools/preprocess/src/access_preprocess/br/br_google_preprocess_insert.py
+      spx_driver: access_tools/preprocess/src/access_preprocess/br/br_spx_preprocess_insert.py
+    producer:
+      routine: access_tools/producer/src/access_producer/routine/br_routine_send_access_kafka.py
+      non_routine: access_tools/producer/src/access_producer/non_routine/br_send_access_kafka.py
+    status:
+      formal_pipeline: true
+      notes:
+        - "No foody preprocess currently present"
+  ID:
+    preprocess:
+      user: access_tools/preprocess/src/access_preprocess/id/id_user_preprocess_insert.py
+      google: access_tools/preprocess/src/access_preprocess/id/id_google_preprocess_insert.py
+      spx_driver: access_tools/preprocess/src/access_preprocess/id/id_spx_preprocess_insert.py
+      foody: access_tools/preprocess/src/access_preprocess/id/id_foody_preprocess_insert.py
+    producer:
+      routine: access_tools/producer/src/access_producer/routine/id_routine_send_access_kafka.py
+      non_routine: access_tools/producer/src/access_producer/non_routine/id_send_access_kafka.py
+    status:
+      formal_pipeline: true
+  MY:
+    preprocess:
+      user: access_tools/preprocess/src/access_preprocess/my/my_user_preprocess_insert.py
+      google: access_tools/preprocess/src/access_preprocess/my/my_google_preprocess_insert.py
+      spx_driver: access_tools/preprocess/src/access_preprocess/my/my_spx_preprocess_insert.py
+      foody: access_tools/preprocess/src/access_preprocess/my/my_foody_preprocess_insert.py
+    producer:
+      routine: access_tools/producer/src/access_producer/routine/my_routine_send_access_kafka.py
+      non_routine: access_tools/producer/src/access_producer/non_routine/my_send_access_kafka.py
+    status:
+      formal_pipeline: true
+  PH:
+    preprocess:
+      user: access_tools/preprocess/src/access_preprocess/ph/ph_user_preprocess_insert.py
+      google: access_tools/preprocess/src/access_preprocess/ph/ph_google_preprocess_insert.py
+      spx_driver: access_tools/preprocess/src/access_preprocess/ph/ph_spx_preprocess_insert.py
+    producer:
+      routine: access_tools/producer/src/access_producer/routine/ph_routine_send_access_kafka.py
+      non_routine: access_tools/producer/src/access_producer/non_routine/ph_send_access_kafka.py
+    status:
+      formal_pipeline: true
+      notes:
+        - "No foody preprocess currently present"
+  SG:
+    preprocess: {}
+    producer:
+      non_routine: access_tools/producer/src/access_producer/non_routine/sg_send_access_kafka.py
+    status:
+      formal_pipeline: false
+      notes:
+        - "No preprocess script currently present"
+        - "No routine producer currently present"
+  TH:
+    preprocess:
+      user: access_tools/preprocess/src/access_preprocess/th/th_user_preprocess_insert.py
+      google: access_tools/preprocess/src/access_preprocess/th/th_google_preprocess_insert.py
+      spx_driver: access_tools/preprocess/src/access_preprocess/th/th_spx_preprocess_insert.py
+      foody: access_tools/preprocess/src/access_preprocess/th/th_foody_preprocess_insert.py
+    producer:
+      routine: access_tools/producer/src/access_producer/routine/th_routine_send_access_kafka.py
+      non_routine: access_tools/producer/src/access_producer/non_routine/th_send_access_kafka.py
+    status:
+      formal_pipeline: true
+  TW:
+    preprocess: {}
+    producer:
+      non_routine: access_tools/producer/src/access_producer/non_routine/tw_send_access_kafka.py
+    status:
+      formal_pipeline: false
+      notes:
+        - "No preprocess script currently present"
+        - "No routine producer currently present"
+  VN:
+    preprocess:
+      user: access_tools/preprocess/src/access_preprocess/vn/vn_user_preprocess_insert.py
+      google: access_tools/preprocess/src/access_preprocess/vn/vn_google_preprocess_insert.py
+      spx_driver: access_tools/preprocess/src/access_preprocess/vn/vn_spx_preprocess_insert.py
+      foody: access_tools/preprocess/src/access_preprocess/vn/vn_foody_preprocess_insert.py
+    producer:
+      routine: access_tools/producer/src/access_producer/routine/vn_routine_send_access_kafka.py
+      non_routine: access_tools/producer/src/access_producer/non_routine/vn_send_access_kafka.py
+    status:
+      formal_pipeline: true

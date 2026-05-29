@@ -1,0 +1,86 @@
+{
+  "pp_id": "1663810057_2022-08-055936284",
+  "is_deleted": false,
+  "place_type": 0,
+  "common_info": {
+    "confidence": 65,
+    "copyright": true,
+    "source_name": "EX_TO",
+    "source_version": "2022-08-05"
+  },
+  "poi_info": {
+    "name_info": {
+      "name": {
+        "id": "lovely behel gallery"
+      }
+    },
+    "category": null
+  },
+  "address_info": {
+    "formatted_address": {
+      "id": "Lovely Behel Gallery, Jalan Raya Cinunuk, Cimekar, Cileunyi, Kab. Bandung, Jawa Barat 40393, Indonesia"
+    },
+    "partial_formatted_address": {
+      "id": "Lovely Behel Gallery, Jalan Raya Cinunuk, Cimekar"
+    },
+    "alias_formatted_address": null,
+    "raw_address": null,
+    "address_component": {
+      "area_info": null,
+      "street_info": {
+        "street_1": {
+          "id": {
+            "lang_code": "id",
+            "value": "jalan raya cinunuk",
+            "street_number": null,
+            "tag": "jalan",
+            "source_version": "2022-08-05",
+            "confidence": 65
+          }
+        }
+      },
+      "building_number": null,
+      "floor_number": null,
+      "room_number": null,
+      "house_number": null
+    }
+  },
+  "admin_info": {
+    "admin_division": {
+      "admin_division_1": {
+        "value": "Jawa Barat",
+        "source_version": "2022-08-05",
+        "confidence": 65
+      },
+      "admin_division_2": {
+        "value": "Kab. Bandung",
+        "source_version": "2022-08-05",
+        "confidence": 65
+      },
+      "admin_division_3": {
+        "value": "Cileunyi",
+        "source_version": "2022-08-05",
+        "confidence": 65
+      },
+      "admin_division_4": {
+        "value": "Cimekar",
+        "source_version": "2022-08-05",
+        "confidence": 65
+      },
+      "admin_division_5": null,
+      "admin_division_6": null,
+      "admin_division_7": null,
+      "admin_division_8": null
+    },
+    "zipcode": null
+  },
+  "location_info": {
+    "center": {
+      "latitude": -6.938794136047363,
+      "longitude": 107.73819732666016,
+      "source_version": "2022-08-05",
+      "confidence": 65
+    },
+    "geometry": null
+  }
+}

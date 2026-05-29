@@ -1,0 +1,60 @@
+DELETE /map_pipeline_index_vn
+
+PUT map_pipeline_index_vn
+{
+      "mappings" : {
+        "_routing" : {
+          "required" : true
+        },
+        "properties" : {
+          "address" : {
+            "properties" : {
+              "admin_division_1" : {
+                "type" : "keyword"
+              },
+              "admin_division_2" : {
+                "type" : "keyword"
+              },
+              "admin_division_3" : {
+                "type" : "keyword"
+              },
+              "formatted_address":{
+                "type" : "text"
+              },
+              "partial_formatted_address":{
+                "type": "text"
+              }
+          }
+          },
+          "info" : {
+            "properties" : {
+              "location_confidence" : {
+                "type" : "keyword"
+              },
+              "place_id" : {
+                "type" : "keyword"
+              },
+              "source" : {
+                "type" : "keyword"
+              },
+              "place_type":{
+                "type" : "keyword"
+              }
+            }
+          },
+          "location" : {
+            "type" : "geo_point"
+          },
+          "place_id" : {
+            "type" : "keyword"
+          }
+        }
+      },
+      "settings" : {
+        "index" : {
+          "refresh_interval":"10s",
+          "number_of_shards" : "200",
+          "number_of_replicas" : "2"
+          }
+        }
+}

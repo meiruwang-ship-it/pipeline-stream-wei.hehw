@@ -1,0 +1,180 @@
+DELETE /map_pipeline_index_th
+
+PUT map_pipeline_index_th
+{
+  "mappings": {
+    "_routing": {
+      "required": true
+    },
+    "properties": {
+      "address": {
+        "properties": {
+          "admin_division_1": {
+            "type": "keyword"
+          },
+          "admin_division_2": {
+            "type": "keyword"
+          },
+          "admin_division_3": {
+            "type": "keyword"
+          },
+          "formatted_address": {
+            "type": "keyword"
+          },
+          "partial_formatted_address": {
+            "type": "text",
+            "similarity": "scripted_tf",
+            "fields": {
+              "norm": {
+                "type": "text",
+                "similarity": "norm_boolean",
+                "analyzer": "thai_analyzer"
+              }
+            },
+            "analyzer": "thai_analyzer",
+            "fielddata": true
+          }
+        }
+      },
+      "info": {
+        "properties": {
+          "location_confidence": {
+            "type": "keyword"
+          },
+          "place_id": {
+            "type": "keyword"
+          },
+          "source": {
+            "type": "keyword"
+          },
+          "place_type": {
+            "type": "keyword"
+          }
+        }
+      },
+      "location": {
+        "type": "geo_point"
+      },
+      "place_id": {
+        "type": "text"
+      }
+    }
+  },
+  "settings": {
+    "index": {
+      "number_of_shards": "200",
+      "number_of_replicas": "2",
+      "refresh_interval": "10s",
+      "similarity": {
+        "norm_boolean": {
+          "type": "scripted",
+          "script": {
+            "source": "double tf_norm = doc.freq / doc.length; return query.boost * tf_norm;"
+          }
+        },
+        "scripted_tf": {
+          "type": "scripted",
+          "script": {
+            "source": "double k1=1.2; double b=0.75; double tf_norm = (doc.freq * (k1 + 1)) / (doc.freq + k1 * (1 - b + b * doc.length /( field.sumTotalTermFreq/field.docCount))); return query.boost * tf_norm;"
+          }
+        }
+      },
+      "unassigned": {
+        "node_left": {
+          "delayed_timeout": "10m"
+        }
+      },
+      "analysis": {
+        "filter": {
+          "usual_stop_filter": {
+            "type": "stop",
+            "stopwords": [
+              "จังหวัด",
+              "จ",
+              "เขต",
+              "อำเภอ",
+              "อ",
+              "แขวง",
+              "ตำบล",
+              "ต"
+            ]
+          },
+          "roman_synonym_filter": {
+            "type": "synonym",
+            "synonyms": [
+              "i=>1",
+              "ii=>2",
+              "iii=>3",
+              "iv=>4",
+              "v=>5",
+              "vi=>6",
+              "vii=>7",
+              "viii=>8",
+              "ix=>9",
+              "x=>10",
+              "xi=>11",
+              "xii=>12",
+              "xiii=>13",
+              "xiv=>14",
+              "xv=>15"
+            ]
+          },
+          "thai_stop": {
+            "type": "stop",
+            "stopwords": "_thai_"
+          },
+          "abbrev_synonym_filter": {
+            "type": "synonym",
+            "expand": "true",
+            "synonyms": [
+              "กทม,กรุงเทพ,กรุงเทพฯ=>กรุงเทพมหานคร",
+              "อยุธยา,พระนครศรีฯ=>พระนครศรีอยุธยา",
+              "อุบลฯ,อุบล=>อุบลราชธานี",
+              "อุดรฯ,อุดร=>อุดรธานี",
+              "ประจวบ,ประจวบฯ=>ประจวบคีรีขันธ์",
+              "นครศรีฯ=>นครศรีธรรมราช",
+              "สุราษฎร์ฯ=>สุราษฎร์ธานี",
+              "ป้อมปรา,ป้อมปราบ,ป้อมปราบ,ป้อมปราบฯ=>ป้อมปราบศัตร",
+              "พระปร=>พระประแดง",
+              "ปากเก=>ปากเกร็ด"
+            ]
+          }
+        },
+        "char_filter": {
+          "replace_dot": {
+            "pattern": "[.|:|​]",
+            "type": "pattern_replace",
+            "replacement": " "
+          }
+        },
+        "normalizer": {
+          "lower_normalizer": {
+            "filter": [
+              "lowercase",
+              "asciifolding"
+            ],
+            "type": "custom",
+            "char_filter": []
+          }
+        },
+        "analyzer": {
+          "thai_analyzer": {
+            "filter": [
+              "decimal_digit",
+              "thai_stop",
+              "usual_stop_filter",
+              "roman_synonym_filter",
+              "abbrev_synonym_filter",
+              "unique"
+            ],
+            "char_filter": [
+              "replace_dot"
+            ],
+            "type": "custom",
+            "tokenizer": "thai"
+          }
+        }
+      }
+    }
+  }
+}

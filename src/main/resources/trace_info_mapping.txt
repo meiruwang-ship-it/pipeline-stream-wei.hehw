@@ -1,0 +1,84 @@
+{
+  "properties": {
+    "version": {
+      "type": "keyword"
+    },
+    "trace_id": {
+      "type": "keyword"
+    },
+    "inner_trace_id": {
+      "type": "keyword"
+    },
+    "pp_id": {
+      "type": "keyword"
+    },
+    "producer": {
+      "type": "keyword"
+    },
+    "message_type": {
+      "type": "keyword"
+    },
+    "message_content": {
+      "type": "text"
+    },
+    "raw_message": {
+      "type": "text"
+    },
+    "has_error": {
+      "type": "boolean"
+    },
+    "priority": {
+      "type": "keyword"
+    },
+    "event_list": {
+      "type": "nested",
+      "properties": {
+        "type": {
+          "type": "keyword"
+        },
+        "msg": {
+          "type": "text"
+        },
+        "time": {
+          "type": "date"
+        }
+      }
+    },
+    "error_code_set": {
+      "type": "keyword"
+    },
+    "start_time": {
+      "type": "long"
+    },
+    "end_time": {
+      "type": "long"
+    },
+    "region": {
+      "type": "keyword"
+    },
+    "input_process_time": {
+      "type": "long"
+    },
+    "recall_pp_time": {
+      "type": "long"
+    },
+    "query_es_time": {
+      "type": "long"
+    },
+    "recall_es_time": {
+      "type": "long"
+    },
+    "recall_process_time": {
+      "type": "long"
+    },
+    "sim_process_time": {
+      "type": "long"
+    },
+    "call_udf_time": {
+      "type": "long"
+    },
+    "total_time": {
+      "type": "long"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "flink_checkpoint_intervel":"300000",
+
+
+  "kafka_security_protocol": "SASL_PLAINTEXT",
+  "kafka_sasl_mechanism": "PLAIN",
+  "kafka_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+
+  "kafka_input_standard_bootstrap_servers_high": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_standard_topic_high": "map_poi_pp_high_priority_test",
+  "kafka_input_standard_cg_high": "pp_test_v0",
+  "kafka_input_standard_max_poll_records_high": "20",
+  "kafka_input_standard_bootstrap_servers_mid": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_standard_topic_mid": "map_poi_pp_middle_priority_test",
+  "kafka_input_standard_cg_mid": "pp_test_v0",
+  "kafka_input_standard_max_poll_records_mid": "20",
+  "kafka_input_standard_bootstrap_servers_low": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_standard_topic_low": "map_poi_pp_low_priority_test",
+  "kafka_input_standard_cg_low": "pp_test_v0",
+  "kafka_input_standard_max_poll_records_low": "20",
+
+  "kafka_input_aggregate_bootstrap_servers_high": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_aggregate_topic_high": "map_poi.aggregate_high_priority_test",
+  "kafka_input_aggregate_cg_high": "map_poi_pipeline_aggregate_v0",
+  "kafka_input_aggregate_max_poll_records_high": "20",
+  "kafka_input_aggregate_bootstrap_servers_mid": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_aggregate_topic_mid": "map_poi.aggregate_mid_priority_test",
+  "kafka_input_aggregate_cg_mid": "map_poi_pipeline_aggregate_consumer_v0",
+  "kafka_input_aggregate_max_poll_records_mid": "20",
+  "kafka_input_aggregate_bootstrap_servers_low": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_aggregate_topic_low": "map_poi.aggregate_low_priority_test",
+  "kafka_input_aggregate_cg_low": "map_poi_pipeline_aggregate_consumer_v0",
+  "kafka_input_aggregate_max_poll_records_low": "20",
+
+  "kafka_input_datamining_bootstrap_servers": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_datamining_topic": "data_mining",
+  "kafka_input_datamining_cg": "map_poi_data_mining_test_v0",
+  "kafka_input_datamining_max_poll_records": "20",
+  "dataming_labelmap_keys": ["data_mining_rgc_ignored","data_mining_admin_filter","data_mining_vip_dedup_soft_delete","data_mining_rgc_dedup","data_mining_gac_ignored"],
+
+  "kafka_output_bootstrap_servers_high": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_output_topic_high": "map_poi.control_high_priority_test",
+  "kafka_output_bootstrap_servers_mid":  "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_output_topic_mid": "map_poi.control_mid_priority_test",
+  "kafka_output_bootstrap_servers_low": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_output_topic_low": "map_poi.control_low_priority_test",
+
+
+  "hbase_zookeeper_quorum": "hbase00j-test.data-infra.shopee.io,hbase00k-test.data-infra.shopee.io,hbase00l-test.data-infra.shopee.io",
+  "hbase_zookeeper_znode_parent": "/dev-hbase",
+  "hbase_security_authentication": "DIGEST",
+  "hbase_password": "1qYevsICJePB",
+  "hbase_columnfamily": "r",
+  "hbase_column": "info",
+  "hbase_pp2index_table_name": "TEST:map_poi__pp_index_relationship",
+  "hbase_pp2index_table_name_for_region": {
+    "id": "TEST:map_poi__pp_index_relationship_id"
+  },
+  "hbase_pp2indexreverse_table_name": "TEST:map_poi__pp_indexs_reverse_relationship",
+  "hbase_pp2indexreverse_table_name_for_region": {
+    "id": "TEST:map_poi__pp_indexs_reverse_relationship_id"
+  },
+  "hbase_index2pp_table_name": "TEST:map_poi__index_pps_relationship",
+  "hbase_index2pp_table_name_for_region": {
+    "id": "TEST:map_poi__index_pps_relationship_id"
+  },
+  "hbase_index2index_table_name": "TEST:map_poi__index_index_relationship",
+  "hbase_index2index_table_name_for_region": {
+    "id": "TEST:map_poi__index_index_relationship_id"
+  },
+  "hbase_split_table_enable": true,
+  "hbase_index_columnfamily": "s",
+  "hbase_index_column": "info",
+  "hbase_index_table_name": "TEST:map_poi__index",
+  "hbase_index_table_name_for_region": {
+    "id": "TEST:map_poi__index_id"
+  },
+
+
+  "kafka_output_distribute_bootstrap_servers_high": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_output_distribute_topic_high": "map_poi.distribute_high_priority_test",
+  "kafka_output_distribute_bootstrap_servers_low": "di-kafkatest01-bg0-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafkatest01-bg0-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_output_distribute_topic_low": "map_poi.distribute_low_priority_test"
+}

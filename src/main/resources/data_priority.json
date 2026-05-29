@@ -1,0 +1,129 @@
+{
+  "VN": {
+    "address": {
+      "hot_fix": 11,
+      "address_std":10,
+      "data_mining":9,
+      "ul_fill_coordinates": 8,
+      "foody_aggregate":7,
+      "foody": 6,
+      "google": 5,
+      "here": 4,
+      "user": 3,
+      "spx_driver": 2,
+      "point_interpolation": 1,
+      "nonpoint_interpolation": 0
+    },
+    "location": {
+      "hot_fix": 11,
+      "data_mining":10,
+      "address_std":9,
+      "ul_fill_coordinates": 8,
+      "foody_aggregate":7,
+      "foody": 6,
+      "google": 5,
+      "here": 4,
+      "user": 3,
+      "spx_driver": 2,
+      "point_interpolation": 1,
+      "nonpoint_interpolation": 0
+    }
+  },
+  "TH": {
+    "address": {
+      "hot_fix": 10,
+      "address_std":9,
+      "data_mining":8,
+      "foody_aggregate":7,
+      "foody_no_aggregate": 6,
+      "google": 5,
+      "here": 4,
+      "user": 3,
+      "spx_driver": 2,
+      "interpolation": 1,
+      "user_unsaved": 0,
+      "admin_filled": 3
+    },
+    "location": {
+      "hot_fix": 10,
+      "data_mining":9,
+      "address_std":8,
+      "foody_aggregate":7,
+      "foody_no_aggregate": 6,
+      "google": 5,
+      "here": 4,
+      "user": 3,
+      "spx_driver": 2,
+      "interpolation": 1,
+      "user_unsaved": 0
+    }
+  },
+  "PH": {
+    "address": {
+      "hot_fix": 6,
+      "data_mining": 5,
+      "google": 4,
+      "here": 3,
+      "user": 2,
+      "spx_driver": 1,
+      "risk": 0
+    },
+    "location": {
+      "hot_fix": 6,
+      "data_mining": 5,
+      "google": 4,
+      "here": 3,
+      "user": 2,
+      "spx_driver": 1,
+      "risk": 0
+    }
+  },
+  "ID": {
+    "address": {
+      "hot_fix": 6,
+      "data_mining": 2,
+      "google_crawler": 5,
+      "google": 4,
+      "here": 3,
+      "user": 2,
+      "foody": 0,
+      "tomtom": 3,
+      "spx_driver": 1,
+      "interpolation": 1
+    },
+    "location": {
+      "hot_fix": 6,
+      "data_mining": 5,
+      "google": 4,
+      "here": 3,
+      "user": 2,
+      "spx_driver": 1
+    }
+  },
+  "MY": {
+    "address": {
+      "hot_fix": 8,
+      "data_mining": 7,
+      "foody_aggregate": 6,
+      "foody_no_aggregate": 5,
+      "foody": 5,
+      "google": 4,
+      "here": 3,
+      "user": 2,
+      "spx_driver": 1,
+      "admin_filled": 2,
+      "ul_fill_coordinates": 2,
+      "interpolation": 0
+    },
+    "location": {
+      "data_mining": 7,
+      "hot_fix": 6,
+      "foody": 5,
+      "google": 4,
+      "here": 3,
+      "user": 2,
+      "spx_driver": 1,
+      "admin_filled": 2
+    }
+  }
+}

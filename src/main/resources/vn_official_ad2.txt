@@ -1,0 +1,688 @@
+Huyện Kiên Hải
+Thị Xã Kiến Tường
+Thành Phố Hồng Ngự
+Thị Xã Tân Châu
+Huyện Giồng Riềng
+Huyện Phú Ninh
+Huyện Lý Sơn
+Huyện Đại Lộc
+Huyện Gia Bình
+Quận Hai Bà Trưng
+Huyện Tiên Phước
+Huyện Mường Chà
+Huyện Mộ Đức
+Huyện Hướng Hóa
+Thành Phố Quảng Ngãi
+Huyện Mê Linh
+Huyện Tân Hiệp
+Thành Phố Đông Hà
+Huyện Chư Sê
+Huyện Can Lộc
+Huyện Tuy An
+Huyện Chư Păh
+Huyện Tam Nông
+Huyện Thọ Xuân
+Huyện M'Đrắk
+Huyện Đoan Hùng
+Huyện Lục Nam
+Huyện Nhà Bè
+Thị Xã Phước Long
+Huyện Đồng Văn
+Huyện Krông Bông
+Huyện Phú Tân
+Thành Phố Thuận An
+Thành Phố Sơn La
+Thành Phố Trà Vinh
+Huyện Ia H' Drai
+Huyện Nông Cống
+Huyện Tịnh Biên
+Quận Hà Đông
+Huyện Cồn Cỏ
+Huyện Cẩm Giàng
+Huyện Càng Long
+Huyện Diễn Châu
+Thành Phố Tân An
+Huyện Xuân Lộc
+Huyện Lộc Hà
+Huyện Ân Thi
+Quận Ô Môn
+Huyện Thạch Hà
+Huyện Nghĩa Hành
+Quận 5
+Huyện Quốc Oai
+Huyện Phù Yên
+Huyện Hàm Yên
+Huyện Si Ma Cai
+Huyện Nậm Pồ
+Huyện Mỏ Cày Bắc
+Huyện Trà Ôn
+Huyện Vĩnh Lộc
+Huyện Mang Thít
+Huyện Đắk R'Lấp
+Thành Phố Móng Cái
+Huyện Bình Tân
+Huyện Lấp Vò
+Huyện Sơn Tịnh
+Huyện Yên Minh
+Huyện Đơn Dương
+Quận 8
+Huyện Lương Sơn
+Huyện Trảng Bom
+Huyện Cô Tô
+Huyện Mường Lát
+Quận Nam Từ Liêm
+Huyện Quan Hóa
+Huyện Châu Thành A
+Huyện Hòn Đất
+Huyện Đam Rông
+Huyện Long Thành
+Huyện Đầm Dơi
+Huyện Đông Anh
+Huyện Kon Rẫy
+Huyện Tứ Kỳ
+Huyện Hoài Đức
+Huyện Chợ Đồn
+Huyện Bù Đốp
+Huyện Nghĩa Đàn
+Huyện Bến Lức
+Huyện Nghĩa Hưng
+Huyện Giang Thành
+Huyện An Phú
+Huyện Thới Lai
+Thành Phố Kon Tum
+Huyện Phú Thiện
+Huyện Hồng Ngự
+Huyện Cần Giuộc
+Thành Phố Lai Châu
+Huyện Trà Bồng
+Huyện Thanh Hà
+Huyện Kim Sơn
+Huyện Ngọc Hồi
+Huyện Lạc Sơn
+Huyện Pắc Nặm
+Thành Phố Vị Thanh
+Huyện Quảng Trạch
+Thành Phố Dĩ An
+Thị Xã Nghĩa Lộ
+Huyện Hòa An
+Huyện Gia Lộc
+Thành Phố Vĩnh Yên
+Huyện Thoại Sơn
+Huyện Bình Lục
+Huyện Long Mỹ
+Quận Sơn Trà
+Huyện Đông Hưng
+Huyện Vĩnh Thạnh
+Thành Phố Bà Rịa
+Huyện Tam Dương
+Thành Phố Rạch Giá
+Huyện Nam Sách
+Huyện An Dương
+Huyện Lâm Thao
+Huyện Quan Sơn
+Huyện Lập Thạch
+Huyện Mường Ảng
+Huyện Na Rì
+Huyện Cư Jút
+Huyện Trực Ninh
+Huyện Thanh Sơn
+Huyện Quỳnh Lưu
+Huyện Phú Bình
+Huyện Thường Xuân
+Thành Phố Huế
+Huyện Vị Thủy
+Thành Phố Tây Ninh
+Huyện Ia Pa
+Huyện Tân Phú
+Thị Xã Hoài Nhơn
+Huyện Ninh Phước
+Huyện Ea Kar
+Huyện Vũ Quang
+Quận Lê Chân
+Huyện U Minh
+Huyện Nho Quan
+Huyện Mường La
+Huyện Lang Chánh
+Huyện Bảo Yên
+Huyện Yên Châu
+Thành Phố Phan Thiết
+Huyện Kỳ Anh
+Quận Đống Đa
+Quận Đồ Sơn
+Huyện Cư M'Gar
+Quận Bình Thủy
+Huyện Con Cuông
+Huyện Triệu Sơn
+Thị Xã Long Mỹ
+Huyện Nậm Nhùn
+Huyện Lạc Dương
+Huyện Ba Tơ
+Huyện Tam Đảo
+Huyện Hiệp Đức
+Huyện Bạch Long Vĩ
+Thành Phố Hà Tĩnh
+Huyện Mai Châu
+Huyện Mường Nhé
+Thành Phố Biên Hòa
+Huyện Thanh Thủy
+Thành Phố Sóc Trăng
+Huyện Cầu Ngang
+Huyện Bình Giang
+Huyện Bắc Bình
+Huyện Gia Lâm
+Huyện Đất Đỏ
+Thành Phố Phúc Yên
+Huyện Hải Hậu
+Huyện Lộc Ninh
+Huyện Kon Plông
+Huyện Ninh Giang
+Huyện Hải Lăng
+Huyện Bắc Quang
+Huyện Chư Prông
+Huyện Bắc Tân Uyên
+Quận Ba Đình
+Thị Xã Kỳ Anh
+Huyện Lộc Bình
+Huyện Minh Long
+Thành Phố Long Xuyên
+Thành Phố Hưng Yên
+Huyện Văn Bàn
+Huyện Cờ Đỏ
+Thành Phố Buôn Ma Thuột
+Thị Xã Cửa Lò
+Huyện Đa Krông
+Huyện Thanh Trì
+Huyện Krông Búk
+Huyện Tân Châu
+Huyện Kông Chro
+Huyện Tháp Mười
+Huyện Nga Sơn
+Thành Phố Cao Bằng
+Huyện Đăk Pơ
+Thị Xã Thái Hòa
+Huyện Phù Cát
+Huyện Kim Thành
+Huyện Hoa Lư
+Huyện Hóc Môn
+Huyện Gò Quao
+Huyện Tuy Phong
+Huyện Tuy Đức
+Huyện Đăk Glong
+Thị Xã Sông Cầu
+Huyện Trường Sa
+Huyện Đạ Huoai
+Thị Xã Bỉm Sơn
+Quận Cẩm Lệ
+Huyện Hồng Dân
+Huyện Yên Mỹ
+Huyện Vĩnh Thuận
+Huyện Kỳ Sơn
+Huyện Minh Hóa
+Huyện Thuận Thành
+Huyện Bình Liêu
+Huyện Thanh Liêm
+Thị Xã Vĩnh Châu
+Huyện Hưng Hà
+Huyện Vĩnh Tường
+Thị Xã Ninh Hòa
+Huyện Bắc Mê
+Huyện Sơn Động
+Huyện An Biên
+Thị Xã Hương Trà
+Huyện Đắk Glei
+Quận Thanh Khê
+Huyện Yên Thủy
+Huyện Đức Huệ
+Huyện Đà Bắc
+Huyện Đức Hòa
+Huyện Trần Đề
+Huyện Duyên Hải
+Thị Xã Tân Uyên
+Huyện Tuy Phước
+Huyện Bình Sơn
+Huyện Nghi Xuân
+Huyện Hương Sơn
+Thành Phố Lào Cai
+Huyện Định Hóa
+Huyện Na Hang
+Huyện Kiên Lương
+Thành Phố Điện Biên Phủ
+Thành Phố Tuy Hòa
+Thị Xã Phú Thọ
+Huyện Dương Minh Châu
+Huyện Hạ Lang
+Thị Xã Đông Hòa
+Huyện Lai Vung
+Thị Xã Kinh Môn
+Huyện Trà Cú
+Huyện Kiến Thụy
+Thành Phố Cẩm Phả
+Huyện Long Phú
+Huyện Tân Phước
+Huyện Tuần Giáo
+Quận 10
+Huyện Hoài Ân
+Huyện Thạnh Phú
+Quận Tân Bình
+Huyện Quảng Điền
+Huyện Văn Lãng
+Huyện Trần Văn Thời
+Thành Phố Nam Định
+Huyện Cần Giờ
+Huyện Hữu Lũng
+Thị Xã An Khê
+Huyện Thái Thụy
+Huyện Ý Yên
+Thị Xã Mường Lay
+Huyện Chợ Mới
+Thành Phố Long Khánh
+Huyện Thiệu Hóa
+Huyện Long Điền
+Huyện Việt Yên
+Thành Phố Tuyên Quang
+Thị Xã Hương Thủy
+Thị Xã Hòa Thành
+Huyện Vạn Ninh
+Thành Phố Thanh Hóa
+Huyện Trạm Tấu
+Thị Xã La Gi
+Thành Phố Bảo Lộc
+Huyện Sông Lô
+Huyện Quỳ Hợp
+Huyện Mỹ Tú
+Quận Hồng Bàng
+Huyện Yên Dũng
+Huyện Krông Năng
+Huyện Ba Vì
+Huyện Thạch An
+Huyện Lâm Bình
+Huyện Phú Xuyên
+Huyện Ia Grai
+Huyện Quang Bình
+Thị Xã Cai Lậy
+Huyện Bá Thước
+Thành Phố Ninh Bình
+Huyện Yên Bình
+Huyện Cần Đước
+Huyện Yên Thành
+Huyện Sơn Dương
+Quận Ngô Quyền
+Huyện Bảo Thắng
+Huyện Tư Nghĩa
+Huyện Krông Pắc
+Huyện Đạ Tẻh
+Huyện Tiên Lữ
+Huyện Phù Ninh
+Huyện Nam Trực
+Thị Xã Giá Rai
+Huyện Hàm Tân
+Huyện Phú Lộc
+Huyện Bình Xuyên
+Huyện Di Linh
+Huyện Đức Trọng
+Thị Xã Ba Đồn
+Huyện Vĩnh Linh
+Huyện Định Quán
+Thành Phố Hà Tiên
+Thành Phố Quy Nhơn
+Quận Kiến An
+Thị Xã Hồng Lĩnh
+Quận 3
+Huyện Krông A Na
+Huyện Yên Phong
+Huyện An Lão
+Huyện Cao Lãnh
+Huyện Chợ Gạo
+Huyện Bù Gia Mập
+Huyện Kbang
+Huyện Bố Trạch
+Huyện Nam Đông
+Huyện Sốp Cộp
+Huyện Kế Sách
+Huyện Kim Bôi
+Quận 4
+Thành Phố Vũng Tàu
+Quận 12
+Huyện Cát Hải
+Huyện Đức Cơ
+Huyện Thuận Nam
+Huyện Bác Ái
+Huyện Hương Khê
+Huyện Cao Phong
+Huyện Đắk Tô
+Huyện Tam Bình
+Huyện Đô Lương
+Huyện Chương Mỹ
+Huyện Bạch Thông
+Thành Phố Đà Lạt
+Huyện Mộc Hóa
+Huyện Khoái Châu
+Huyện Thanh Chương
+Huyện Củ Chi
+Huyện Lạng Giang
+Huyện Buôn Đôn
+Quận Ninh Kiều
+Huyện Phú Giáo
+Huyện Đan Phượng
+Huyện Bảo Lạc
+Huyện Nam Đàn
+Thành Phố Cao Lãnh
+Huyện Yên Khánh
+Huyện Đắk Song
+Huyện Gio Linh
+Huyện Cẩm Thủy
+Thành Phố Sa Đéc
+Huyện Yên Lập
+Thành Phố Hà Giang
+Huyện Gò Dầu
+Huyện Vân Hồ
+Huyện Phong Điền
+Huyện Tân Lạc
+Huyện Tủa Chùa
+Huyện Bàu Bàng
+Quận Bình Tân
+Huyện Vân Canh
+Huyện Duy Xuyên
+Huyện Tương Dương
+Thị Xã Sơn Tây
+Huyện Bắc Trà My
+Huyện Ba Bể
+Huyện Sông Mã
+Quận Hoàng Mai
+Thành Phố Bắc Ninh
+Huyện Mường Khương
+Huyện Châu Đức
+Huyện Lục Yên
+Huyện Tây Sơn
+Huyện Tân Trụ
+Huyện Cát Tiên
+Huyện Đức Thọ
+Huyện Quế Võ
+Huyện U Minh Thượng
+Huyện Văn Lâm
+Huyện Quảng Hòa
+Huyện Vụ Bản
+Thành Phố Vĩnh Long
+Huyện Yên Sơn
+Thành Phố Phủ Lý
+Thị Xã An Nhơn
+Huyện Ngọc Hiển
+Huyện Tân Sơn
+Thị Xã Gò Công
+Thành Phố Uông Bí
+Thành Phố Phổ Yên
+Thị Xã Điện Bàn
+Huyện Kim Bảng
+Huyện Hải Hà
+Huyện Kiến Xương
+Huyện Nghi Lộc
+Huyện Tây Hòa
+Huyện Văn Chấn
+Huyện Quỳnh Nhai
+Huyện Năm Căn
+Quận Bình Thạnh
+Huyện Mai Sơn
+Quận Hoàn Kiếm
+Huyện Hưng Nguyên
+Huyện Xuân Trường
+Huyện Phụng Hiệp
+Thành Phố Bạc Liêu
+Huyện Bát Xát
+Quận Gò Vấp
+Thành Phố Việt Trì
+Huyện Điện Biên
+Huyện Chi Lăng
+Huyện Cù Lao Dung
+Huyện Lắk
+Huyện Krông Pa
+Huyện Cai Lậy
+Huyện Chợ Lách
+Thị Xã Duy Tiên
+Huyện Than Uyên
+Huyện Tam Đường
+Thành Phố Mỹ Tho
+Huyện Mỹ Đức
+Huyện Tiên Yên
+Huyện Mỹ Lộc
+Huyện Ứng Hòa
+Huyện Hàm Thuận Nam
+Huyện Ba Chẽ
+Huyện Lý Nhân
+Huyện Nam Trà My
+Huyện Yên Lạc
+Thành Phố Cà Mau
+Huyện Phù Cừ
+Huyện Mỹ Xuyên
+Huyện Lạc Thủy
+Huyện Bến Cầu
+Huyện Đồng Xuân
+Huyện Vĩnh Cửu
+Huyện Thạch Thành
+Huyện Cao Lộc
+Thành Phố Tam Kỳ
+Huyện Sa Thầy
+Huyện Tân Hưng
+Huyện Yên Mô
+Huyện Cư Kuin
+Thị Xã Quảng Yên
+Huyện Xuyên Mộc
+Huyện Thủy Nguyên
+Huyện Trấn Yên
+Huyện Đăk Đoa
+Huyện Mỏ Cày Nam
+Huyện Ea H'Leo
+Huyện Khánh Vĩnh
+Huyện Hoằng Hóa
+Huyện Yên Định
+Thành Phố Pleiku
+Thành Phố Yên Bái
+Thành Phố Nha Trang
+Huyện Phúc Thọ
+Huyện Quỳ Châu
+Thành Phố Phan Rang-Tháp Chàm
+Huyện Thạnh Trị
+Huyện Thanh Miện
+Huyện Mường Tè
+Huyện Dầu Tiếng
+Huyện Phong Thổ
+Quận 1
+Huyện Bảo Lâm
+Quận Hải Châu
+Thị Xã Duyên Hải
+Thành Phố Vinh
+Thị Xã Ngã Năm
+Huyện Tân Phú Đông
+Thành Phố Lạng Sơn
+Thành Phố Thái Bình
+Huyện Nông Sơn
+Thị Xã Nghi Sơn
+Quận 6
+Huyện Long Hồ
+Thị Xã Bến Cát
+Thị Xã Buôn Hồ
+Huyện Tây Giang
+Huyện Mộc Châu
+Huyện Cẩm Xuyên
+Huyện Mèo Vạc
+Huyện Lương Tài
+Huyện Như Thanh
+Huyện Thủ Thừa
+Huyện Ngọc Lặc
+Huyện Bình Gia
+Huyện Thường Tín
+Huyện Chiêm Hóa
+Huyện Phước Sơn
+Huyện Krông Nô
+Quận Phú Nhuận
+Huyện Ngân Sơn
+Huyện Núi Thành
+Quận 11
+Huyện Cái Nước
+Huyện Chư Pưh
+Huyện Vĩnh Bảo
+Huyện An Minh
+Huyện Đông Sơn
+Huyện Phú Quí
+Huyện Thới Bình
+Thị Xã Sa Pa
+Huyện Văn Quan
+Huyện Ba Tri
+Huyện Vũ Thư
+Huyện Cái Bè
+Huyện Văn Giang
+Huyện Quỳnh Phụ
+Huyện Trùng Khánh
+Quận Thanh Xuân
+Huyện Phước Long
+Huyện Bắc Yên
+Thành Phố Hải Dương
+Huyện Như Xuân
+Thành Phố Gia Nghĩa
+Quận Long Biên
+Huyện Hoàng Su Phì
+Huyện Hà Quảng
+Huyện Phú Vang
+Huyện Khánh Sơn
+Huyện Đình Lập
+Huyện Mù Căng Chải
+Quận Thốt Nốt
+Thành Phố Sầm Sơn
+Quận Cái Răng
+Huyện Đồng Phú
+Huyện Lệ Thủy
+Huyện Vĩnh Lợi
+Huyện Ninh Sơn
+Thị Xã Bình Long
+Huyện Đông Hải
+Huyện Hớn Quản
+Huyện Châu Phú
+Thị Xã Đức Phổ
+Quận Bắc Từ Liêm
+Huyện Cam Lâm
+Thị Xã Trảng Bàng
+Huyện Bù Đăng
+Huyện Phú Lương
+Huyện Thanh Oai
+Thành Phố Đồng Xoài
+Huyện Cầu Kè
+Huyện Thanh Ba
+Huyện Triệu Phong
+Huyện Nam Giang
+Huyện Vị Xuyên
+Huyện Tuyên Hóa
+Quận Liên Chiểu
+Huyện Tân Kỳ
+Thành Phố Bắc Kạn
+Thị Xã Hoàng Mai
+Huyện Quảng Ninh
+Huyện Phú Hòa
+Huyện Châu Thành
+Huyện Đức Linh
+Huyện Đắk Mil
+Huyện Đồng Hỷ
+Huyện Thạnh Hóa
+Quận 7
+Huyện Yên Thế
+Huyện Tiên Lãng
+Huyện Gò Công Tây
+Thành Phố Hội An
+Huyện Giồng Trôm
+Thành Phố Từ Sơn
+Huyện Điện Biên Đông
+Huyện Ea Súp
+Huyện Hòa Bình
+Huyện Gia Viễn
+Huyện Diên Khánh
+Huyện Sông Hinh
+Huyện Cẩm Mỹ
+Huyện Tân Biên
+Thành Phố Chí Linh
+Huyện Tân Hồng
+Huyện Quảng Xương
+Thành Phố Thủ Đức
+Huyện Đại Từ
+Huyện Cẩm Khê
+Huyện Nguyên Bình
+Huyện Hòa Vang
+Quận Tây Hồ
+Huyện Bắc Sơn
+Huyện Cam Lộ
+Huyện Gò Công Đông
+Thị Xã Ayun Pa
+Huyện Quản Bạ
+Huyện Kim Động
+Huyện Võ Nhai
+Thị Xã Quảng Trị
+Huyện Vũng Liêm
+Huyện Ninh Hải
+Huyện Sơn Hà
+Huyện Hàm Thuận Bắc
+Huyện Bình Chánh
+Huyện Mang Yang
+Huyện Nhơn Trạch
+Thành Phố Sông Công
+Huyện Bình Đại
+Huyện Chơn Thành
+Huyện Hà Trung
+Huyện Anh Sơn
+Huyện Thạch Thất
+Thị Xã Bình Minh
+Thành Phố Hạ Long
+Thành Phố Tam Điệp
+Huyện Thanh Bình
+Huyện Thuận Bắc
+Huyện Giao Thủy
+Huyện Sơn Hòa
+Huyện Tu Mơ Rông
+Thành Phố Hòa Bình
+Thành Phố Ngã Bảy
+Huyện Lục Ngạn
+Quận Cầu Giấy
+Huyện Quế Sơn
+Thành Phố Bắc Giang
+Huyện Tri Tôn
+Thành Phố Thái Nguyên
+Huyện Văn Yên
+Thành Phố Đồng Hới
+Huyện Thăng Bình
+Huyện Hậu Lộc
+Huyện Vân Đồn
+Huyện Tân Yên
+Thành Phố Phú Quốc
+Huyện Tân Uyên
+Huyện Côn Đảo
+Huyện Phù Mỹ
+Huyện Xín Mần
+Huyện Tiên Du
+Huyện Sóc Sơn
+Huyện Bắc Hà
+Huyện Đông Giang
+Thị Xã Đông Triều
+Huyện Sìn Hồ
+Thị Xã Phú Mỹ
+Huyện Vĩnh Hưng
+Huyện Phú Riềng
+Huyện Đắk Hà
+Quận Ngũ Hành Sơn
+Huyện Thống Nhất
+Thành Phố Thủ Dầu Một
+Huyện Tân Thạnh
+Huyện A Lưới
+Quận Hải An
+Huyện Tràng Định
+Huyện Lâm Hà
+Thành Phố Châu Đốc
+Huyện Tiền Hải
+Huyện Quế Phong
+Huyện Hạ Hòa
+Thành Phố Cam Ranh
+Huyện Hiệp Hòa
+Thị Xã Mỹ Hào
+Huyện Đầm Hà
+Huyện Thuận Châu
+Quận Dương Kinh
+Thành Phố Bến Tre
+Quận Tân Phú
+Huyện Tánh Linh
+Huyện Sơn Tây
+Huyện Tiểu Cần

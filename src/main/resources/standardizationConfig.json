@@ -1,0 +1,128 @@
+{
+  "kafka_input_cluster": "di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_input_max_poll_records_low": "20",
+  "kafka_input_topic_low": "map_poi.ods_low_priority",
+  "kafka_input_max_poll_records_mid": "20",
+  "kafka_input_topic_mid": "map_poi.ods_middle_priority",
+  "kafka_input_max_poll_records_high": "20",
+  "kafka_input_topic_high": "map_poi.ods_high_priority",
+  "kafka_input_topic_group_id": "map_poi_pipeline",
+  "kafka_input_topic_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+  "kafka_input_topic_std_extent": "pipeline_std_extent_input",
+  "kafka_input_topic_risk": "map_poi.pipeline_risk_input",
+  "kafka_input_topic_risk_group_id": "map_poi_pipeline_risk_input_v0",
+
+
+  "kafka_output_cluster": "di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093,di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093",
+  "kafka_output_topic_low": "map_poi_pp_low_priority",
+  "kafka_output_topic_mid": "map_poi_pp_middle_priority",
+  "kafka_output_topic_high": "map_poi_pp_high_priority",
+  "kafka_output_topic_std_extent": "pipeline_std_extent_output",
+  "kafka_output_topic_agg_extent": "pipeline_aggregate_extent_output",
+  "kafka_output_topic_sasl_jaas_config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"map_poi\" password=\"1qYevsICJePB\";",
+  "kafka_output_topic_risk": "map_poi.pipeline_risk_output",
+
+  "hbase_security_passwd": "1qYevsICJePB",
+  "hbase_zookeeper_quorum": "hbase937.prod.data-infra.shopee.io,hbase938.prod.data-infra.shopee.io,hbase939.prod.data-infra.shopee.io",
+  "hbase_zookeeper_znode_parent": "/shopee-hbase",
+  "ods_pp_mapping_hbase_table": "MAP:map_poi__ods_pp_mapping",
+  "ods_pp_mapping_hbase_table_for_region": {
+    "id": "MAP:map_poi__ods_pp_mapping_id",
+    "my": "MAP:map_poi__ods_pp_mapping_my",
+    "th": "MAP:map_poi__ods_pp_mapping_th",
+    "ph": "MAP:map_poi__ods_pp_mapping_ph",
+    "vn": "MAP:map_poi__ods_pp_mapping_vn",
+    "tw": "MAP:map_poi__ods_pp_mapping_tw",
+    "br": "MAP:map_poi__ods_pp_mapping_br",
+    "sg": "MAP:map_poi__ods_pp_mapping_sg"
+  },
+  "ner_result_table":"MAP:map_poi__ner_result",
+  "ner_result_table_for_region": {
+    "id": "MAP:map_poi__ner_result_id",
+    "my": "MAP:map_poi__ner_result_my",
+    "th": "MAP:map_poi__ner_result_th",
+    "ph": "MAP:map_poi__ner_result_ph",
+    "vn": "MAP:map_poi__ner_result_vn",
+    "tw": "MAP:map_poi__ner_result_tw",
+    "br": "MAP:map_poi__ner_result_br",
+    "sg": "MAP:map_poi__ner_result_sg"
+  },
+  "ods_table": "MAP:map_poi__ods",
+  "ods_table_for_region": {
+    "id": "MAP:map_poi__ods_id",
+    "my": "MAP:map_poi__ods_my",
+    "th": "MAP:map_poi__ods_th",
+    "ph": "MAP:map_poi__ods_ph",
+    "vn": "MAP:map_poi__ods_vn",
+    "tw": "MAP:map_poi__ods_tw",
+    "br": "MAP:map_poi__ods_br",
+    "sg": "MAP:map_poi__ods_sg"
+  },
+  "index_table":"MAP:map_poi__index",
+  "index_table_for_region": {
+    "id": "MAP:map_poi__index_id",
+    "my": "MAP:map_poi__index_my",
+    "th": "MAP:map_poi__index_th",
+    "ph": "MAP:map_poi__index_ph",
+    "vn": "MAP:map_poi__index_vn",
+    "tw": "MAP:map_poi__index_tw",
+    "br": "MAP:map_poi__index_br",
+    "sg": "MAP:map_poi__index_sg"
+  },
+  "pp_table":"MAP:map_poi__pp_layer",
+  "pp_table_for_region": {
+    "id": "MAP:map_poi__pp_layer_id",
+    "my": "MAP:map_poi__pp_layer_my",
+    "th": "MAP:map_poi__pp_layer_th",
+    "ph": "MAP:map_poi__pp_layer_ph",
+    "vn": "MAP:map_poi__pp_layer_vn",
+    "tw": "MAP:map_poi__pp_layer_tw",
+    "br": "MAP:map_poi__pp_layer_br",
+    "sg": "MAP:map_poi__pp_layer_sg"
+  },
+  "index_pps_relation_table":"MAP:map_poi__index_pps_relationship",
+  "index_pps_relation_table_for_region": {
+    "id": "MAP:map_poi__index_pps_relationship_id",
+    "my": "MAP:map_poi__index_pps_relationship_my",
+    "th": "MAP:map_poi__index_pps_relationship_th",
+    "ph": "MAP:map_poi__index_pps_relationship_ph",
+    "vn": "MAP:map_poi__index_pps_relationship_vn",
+    "tw": "MAP:map_poi__index_pps_relationship_tw",
+    "br": "MAP:map_poi__index_pps_relationship_br",
+    "sg": "MAP:map_poi__index_pps_relationship_sg"
+  },
+  "ad3_mapping_table":"MAP:map_poi__ad3_mapping",
+  "hbase_split_table_enable": true,
+
+
+  "enable_vector": false,
+  "enable_vector_region": {
+    "ID": true,
+    "MY": false,
+    "TH": false,
+    "VN": true,
+    "PH": false
+  },
+  "vector_table_name": "MAP:map_poi__address_vector",
+  "vector_table_name_for_region": {
+    "id": "MAP:map_poi__address_vector_id"
+  },
+
+  "vn_fmt_admin_mapping_table": "MAP:map_poi__vn_fmt_admin_mapping",
+  "vn_pp_to_filter_table": "MAP:map_poi__vn_pp_to_filter",
+  "br_zipcode_latlng_mapping_table": "MAP:map_poi__br_zipcode_latlng_mapping",
+  "br_zipcode_street_mapping_table": "MAP:map_poi__br_zipcode_street_mapping",
+  "br_std_address_mapping_table": "MAP:map_poi__std_address_mapping_br",
+  "id_latlng_to_zipcode_mapping_table": "MAP:map_poi__zipcode_fill_mapping_id",
+  "th_latlng_to_zipcode_mapping_table": "MAP:map_poi__zipcode_fill_mapping_th",
+  "br_latlng_to_zipcode_mapping_table": "MAP:map_poi__zipcode_fill_mapping_br",
+  "sg_zipcode_table": "MAP:map_poi__zipcode_official_sg",
+  "th_std_address_mapping_table": "MAP:map_poi__th_ad3_mapping",
+
+  "id_llm_fmt_table": "MAP:map_poi__bad_case_llm_result",
+
+
+  "ner_url": "http://sg10.aip.mlp.shopee.io/aip-svc-60/address-ner/api/process",
+  "rgc_url": "https://http-gateway.spex.shopee.sg/sprpc/map.poi.rgcapi.get_division_hierarchy_by_geo"
+
+}

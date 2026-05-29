@@ -1,0 +1,91 @@
+[
+
+  {
+    "taskId": 102590,
+    "project": "map_poi",
+    "owner": "wei.hehw@shopee.com",
+    "hbaseEnvironment": "test",
+    "hbaseTableName": "TEST:map_poi__pp_indexs_reverse_relationship",
+    "hbaseTableColumnsMap": {
+      "r:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "r:STRING",
+    "hiveSchemaName": "dev_map_poi",
+    "hiveTableName": "ods_pp2indexs_reverse_relationship_test_d",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  },
+  {
+    "taskId": 106769,
+    "project": "map_poi",
+    "owner": "wei.hehw@shopee.com",
+    "hbaseEnvironment": "test",
+    "hbaseTableName": "TEST:map_poi__access_layer",
+    "hbaseTableColumnsMap": {
+      "accessinfo:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "accessinfo:STRING",
+    "hiveSchemaName": "dev_map_poi",
+    "hiveTableName": "hbase2hive_map_poi__access_layer_d",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  },
+  {
+    "taskId": 106833,
+    "project": "map_poi",
+    "owner": "wei.hehw@shopee.com",
+    "hbaseEnvironment": "test",
+    "hbaseTableName": "TEST:map_poi__ods_pp_mapping",
+    "hbaseTableColumnsMap": {
+      "o:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "o:STRING",
+    "hiveSchemaName": "dev_map_poi",
+    "hiveTableName": "hbase2hive_map_poi__ods_pp_mapping_d",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  },
+  {
+    "taskId": 113641,
+    "project": "map_poi",
+    "owner": "wei.hehw@shopee.com",
+    "hbaseEnvironment": "test",
+    "hbaseTableName": "TEST:map_poi__index",
+    "hbaseTableColumnsMap": {
+      "s:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "row:STRING",
+    "hiveSchemaName": "dev_map_poi",
+    "hiveTableName": "map_poi__index_d",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  }
+]

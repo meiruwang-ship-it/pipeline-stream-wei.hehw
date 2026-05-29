@@ -1,0 +1,900 @@
+package com.shopee.map.standardization.PHProcess;
+
+import com.shopee.map.filter.filterUtils;
+import com.shopee.map.schema.*;
+import com.shopee.map.standardization.InputMessage;
+import com.shopee.map.standardization.PPHbase;
+import com.shopee.map.standardization.UnivasalOperator.GenerateFmt;
+import com.shopee.map.utils.AccessUtil;
+import com.shopee.map.utils.CommonUtil;
+import com.shopee.map.utils.GenerateID;
+import com.shopee.map.utils.GsonUtil;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.flink.api.common.functions.RichFlatMapFunction;
+import org.apache.flink.api.java.tuple.Tuple2;
+import org.apache.flink.api.java.tuple.Tuple3;
+import org.apache.flink.util.Collector;
+
+import java.util.*;
+
+import static com.shopee.map.utils.AccessUtil.*;
+
+public class FillPPSchemaPH extends RichFlatMapFunction<Tuple3<InputMessage, Map<String, String>, TraceMsg>, Tuple3<InputMessage, PPSchema, TraceMsg>> {
+
+    private static final String lang_code = "ph";
+//    private static final String country = "PH";
+    private boolean use_parsing_tool = true;
+    private final String ph_area_1_tag = "subdivision";
+    private final String ph_area_2_tag = "purok";
+    private final String ph_area_3_tag = "zone";
+    private final String ph_area_4_tag = "block";
+    private final String ph_street_1_tag = "street";
+
+
+    public static final Map<String, Integer> ph_confidence = new HashMap<String, Integer>() {{
+        put(PoiPlatform, 99);
+        put(Google, 60);
+        put(Here, 20);
+        put(User, 18);
+        put(Risk,0);
+        put(Stat,0);
+        put(SpxDriver,15);
+        put(GoogleCrawler,60);
+        put(GrabCrawler,60);
+        put(Waze,60);
+    }};
+
+
+    public FillPPSchemaPH(boolean use_parsing_tool){
+        this.use_parsing_tool = use_parsing_tool;
+    }
+    @Override
+    public void flatMap(Tuple3<InputMessage, Map<String, String>, TraceMsg> input, Collector<Tuple3<InputMessage, PPSchema, TraceMsg>> collector) throws Exception {
+
+        String source = input.f0.getSource();
+        Map<String, String> address_components = input.f1;
+        TraceMsg traceMsg = input.f2;
+        PPSchema result = null;
+        if (Google.equals(source)) {
+            result = processGoogle(input.f1, input.f2);
+        } else if (User.equals(source)) {
+            result = processUser(input.f1, input.f2);
+        }  else if (Here.equals(source)) {
+            result = processHere(input.f1, input.f2);
+        } else if (Risk.equals(source)) {
+            result = processRisk(input.f1,input.f2);
+        } else if (Stat.equals(source)) {
+            result = processStat(input.f1, input.f2);
+        }else if (PoiPlatform.equals(source)) {
+            result = processPoiPlatform(input.f0, input.f1,input.f2);
+        } else if (SpxDriver.equals(source)) {
+            result = processSPX(input.f1,input.f2);
+        } else if (GoogleCrawler.equals(source)) {
+            result = processGoogleCrawler(input.f1,input.f2);
+        } else if (GrabCrawler.equals(source)) {
+            result = processGrabCrawler(input.f1,input.f2);
+        } else if (Waze.equals(source)) {
+            result = processWaze(input.f1,input.f2);
+        }
+        adjustAdminToStd(result, input.f2);
+        adjustZipcodeByAdmin(result, input.f2);
+        addNerDescribeToAddress(result, address_components, traceMsg);
+        setCommonInfo(result, input.f0,input.f2,input.f1);
+
+
+        // !!!!!!!!!
+        //这一定要放在最好一个步骤，在其后面添加更新fmt的步骤会导致运营平台的强制fmt功能失效
+        if (PoiPlatform.equals(source)){
+            if (address_components.getOrDefault("use_address_as_fmt", "no").toLowerCase(Locale.ROOT).equals("yes")) {
+                GenerateFmt.updatePpAddress(result, address_components, lang_code, traceMsg);
+            }
+        }
+
+
+        traceMsg.addEvent("generate_pp", GsonUtil.BeanToJson(result));
+        traceMsg.formatted_address = result.getFormattedAddress(lang_code);
+        traceMsg.raw_address = result.getRawAddress();
+
+        collector.collect(Tuple3.of(input.f0, result, input.f2));
+    }
+
+    private PPSchema processGrabCrawler(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        // 原始数据填充
+        pp.getAdmin_info().setZipcode(new LinkedList<String>(){{add(!CommonUtil.isNull(address_component.get("zipcode"))?address_component.get("zipcode"):parsedField.getOrDefault("zipcode",""));}});
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(address_component.get("admin_division_1_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(address_component.get("admin_division_2_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(address_component.get("admin_division_3_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(address_component.get("admin_division_4_rgc"));
+        // ner数据填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        return pp;
+    }
+
+    private PPSchema processGoogleCrawler(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        pp.getCommon_info().setSource_name(GoogleCrawler);
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        // 原始数据填充
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(address_component.get("admin_division_1_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(address_component.get("admin_division_2_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(address_component.get("admin_division_3_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(address_component.get("admin_division_4_rgc"));
+        // ner数据填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        return pp;
+
+    }
+
+
+    private void setCommonInfo(PPSchema pp, InputMessage inputMessage,TraceMsg traceMsg,Map<String, String> address_component) {
+        String source = inputMessage.getSource();
+        if (source.equals(Risk)){
+            pp.getAdmin_info().getAdmin_division().setRegion(Region.PH_RISK);
+            pp.setPp_id(GenerateID.generateIndexId(pp.GetCountry(),address_component.get("order_id")));
+
+        } else if (PoiPlatform.equals(inputMessage.getSource())){
+            pp.getExtra_info().put("poi_platform_trace_id",traceMsg.trace_id);
+            pp.getExtra_info().put("poi_platform_task_id",address_component.getOrDefault("task_id",""));
+
+            ODSPoiPlatformSchema ods = GsonUtil.GsonToBean(inputMessage.getOds_content(), ODSPoiPlatformSchema.class);
+            if (!"".equals(ods.getPp_id())) {
+                pp.setPp_id(ods.getPp_id());
+            } else {
+                pp.setPp_id(GenerateID.generateIndexId(pp.GetCountry()));
+            }
+            if (AccessUtil.PoiPlatformOperationDelete.equals(ods.getType())
+                    || PoiPlatformOperationUndelete.equals(ods.getType())) {
+// 对poi的delete、undelete, set source , 直接退出
+                pp.getCommon_info().setSource_name(inputMessage.getSource());
+                return;
+            }
+
+        }else if (inputMessage.getSource().equals(ParentChild)){
+            pp.setPp_id(GenerateID.generateIndexId(pp.GetCountry(),inputMessage.getSource()));}
+        else {
+            pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+            pp.setPp_id(GenerateID.generateIndexId(pp.GetCountry()));
+
+        }
+        traceMsg.pp_id = pp.getPp_id();
+        pp.set_deleted(false);
+        pp.setPlace_type(StringUtils.isNotBlank(pp.getPoiName(lang_code))? 0 : 1);
+        pp.getLocation_info().getCenter().setConfidence(ph_confidence.get(inputMessage.getSource()));
+        pp.getCommon_info().setSource_name(inputMessage.getSource());
+        pp.getCommon_info().setConfidence(ph_confidence.get(inputMessage.getSource()));
+        pp.getCommon_info().setSource_version(inputMessage.getDebugInfo().getVersion());
+        pp.getCommon_info().setCopyright(true);
+        pp.getExtra_info().put("ods_id", inputMessage.getOds_id());
+        pp.getExtra_info().put("raw_addr_admin",pp.getRawAddress() + " " + pp.GetAdmin2() + " " + pp.GetAdmin1());
+        pp.getExtra_info().put("ner_result_json",address_component.getOrDefault("ner_result_json",""));
+        pp.getExtra_info().put("parsed_ner_result",address_component.getOrDefault("parsed_ner_result",""));
+
+        // 增加原始数据信息
+        pp.getExtra_info().put("raw_address",address_component.getOrDefault("original_raw_address",""));
+        pp.getExtra_info().put("admin_division_1",address_component.getOrDefault("original_admin_division_1_ods",""));
+        pp.getExtra_info().put("admin_division_2",address_component.getOrDefault("original_admin_division_2_ods",""));
+        pp.getExtra_info().put("admin_division_3",address_component.getOrDefault("original_admin_division_3_ods",""));
+        pp.getExtra_info().put("admin_division_4",address_component.getOrDefault("original_admin_division_4_ods",""));
+
+        address_component.entrySet().stream()
+                .filter( e -> e.getKey().endsWith("_other"))
+                .forEach( e -> pp.getAddress_info().getAddress_component().getOthers().put(e.getKey(),e.getValue()));
+        pp.getDebug_info().setVersion(inputMessage.getDebugInfo().getVersion());
+        pp.getDebug_info().setCtime(System.currentTimeMillis());
+        pp.getDebug_info().setMtime(System.currentTimeMillis());
+        pp.getDebug_info().getTrace_id().add(inputMessage.getDebugInfo().getTrace_id());
+        pp.getDebug_info().setMessage_type(inputMessage.getMessageType());
+    }
+
+    private  void adjustAdminToStd(PPSchema pp, TraceMsg traceMsg) {
+        try  {
+            String ad1 = pp.getAdmin1();
+            String ad2 = pp.getAdmin2();
+            String ad3 = pp.getAdmin3();
+            String ad4 = pp.getAdmin4();
+            String newAd1 = filterUtils.ph_std_ad1.getOrDefault(ad1.toLowerCase(), ad1);
+            if (!newAd1.equals(ad1)) {
+                traceMsg.addEvent("ad1_adjusted_to_std", "old: " + ad1 + ", new: " + newAd1);
+                pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(newAd1);
+            }
+            String newAd2 = filterUtils.ph_std_ad2.getOrDefault(ad2.toLowerCase(), ad2);
+            if (!newAd2.equals(ad2)) {
+                traceMsg.addEvent("ad2_adjusted_to_std", "old: " + ad2 + ", new: " + newAd2);
+                pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(newAd2);
+            }
+            String newAd3 = filterUtils.ph_std_ad3.getOrDefault(ad3.toLowerCase(), ad3);
+            if (!newAd3.equals(ad3)) {
+                traceMsg.addEvent("ad3_adjusted_to_std", "old: " + ad3 + ", new: " + newAd3);
+                pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(newAd3);
+            }
+            if (filterUtils.ph_std_ad4.containsKey(ad4.toLowerCase())) {
+                String newAd4 = filterUtils.ph_std_ad4.getOrDefault(ad4.toLowerCase(), ad4);
+                if (!newAd4.equals(ad4)) {
+                    traceMsg.addEvent("ad4_adjusted_to_std", "old: " + ad4 + ", new: " + newAd4);
+                    pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(newAd4);
+                }
+            }else {
+                String newAd4 = CommonUtil.adjustPhAdmin4(ad4, traceMsg);
+                if (!newAd4.equals(ad4)) {
+                    traceMsg.addEvent("ad4_adjusted_by_rule", "old: " + ad4 + ", new: " + newAd4);
+                    pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(newAd4);
+                } else {
+                    traceMsg.addEvent("ad4_not_adjusted_by_rule", "old: " + ad4 + ", new: " + newAd4);
+                }
+            }
+
+        }catch (Exception e) {
+            traceMsg.addEvent("adjust_admin_to_std_exception", CommonUtil.getStackTrace(e));
+        }
+        // formatted_address/partial_formatted_address生成
+
+        String oldPfmt = pp.getPartialFormattedAddress(lang_code);
+        String oldFmt = pp.getFormattedAddress(lang_code);
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        if(!oldPfmt.equals(addresses.f1)) {
+            traceMsg.addEvent("admin_std_update_pfmt", "old: " + oldPfmt + ", new: " + pp.getPartialFormattedAddress(lang_code));
+        }
+        if (!oldFmt.equals(addresses.f0)) {
+            traceMsg.addEvent("admin_std_update_fmt", "old: " + oldFmt + ", new: " + pp.getFormattedAddress(lang_code));
+        }
+
+        return ;
+    }
+
+    //         add ner describe info to address
+    private  void addNerDescribeToAddress(PPSchema pp, Map<String, String> address_components, TraceMsg traceMsg) {
+        try {
+            String oldPfmt = pp.getPartialFormattedAddress(lang_code);
+            if ("".equals(oldPfmt)) {
+                traceMsg.addEvent("pp_pfmt_is_empty", "" + oldPfmt);
+                return;
+            }
+            if (address_components.containsKey("describe_parsed")) {
+                String describe = address_components.get("describe_parsed");
+                if ("".equals(describe)) {
+                    traceMsg.addEvent("ner_has_describe_emtpy", "");
+                    return;
+                }
+                if (describe.length() > 40) {
+                    traceMsg.addEvent("ner_has_describe_too_long", "len: " + describe.length() + ", " + describe);
+                    return;
+                }
+                traceMsg.addEvent("ner_has_describe_40good", describe);
+                String place_name = pp.getPoiName(lang_code);
+                String house_num = pp.getHouseNumber();
+                if ("".equals(place_name) && "".equals(house_num)) {
+                    // use describe
+                    // add extra info for udf
+                    pp.getExtra_info().put("is_desc", "" + true);
+                    pp.getExtra_info().put("desc_detail", "" + describe);
+
+                    // formatted_address/partial_formatted_address生成
+                    oldPfmt = pp.getPartialFormattedAddress(lang_code);
+                    String oldFmt = pp.getFormattedAddress(lang_code);
+                    Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+                    pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+                    pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+                    if(!oldPfmt.equals(addresses.f1)) {
+                        traceMsg.addEvent("ner_describe_update_pfmt", "old: " + oldPfmt + ", new: " + pp.getPartialFormattedAddress(lang_code));
+                    }
+                    if (!oldFmt.equals(addresses.f0)) {
+                        traceMsg.addEvent("ner_describe_update_fmt", "old: " + oldFmt + ", new: " + pp.getFormattedAddress(lang_code));
+                    }
+                    return;
+
+                } else {
+                    // not use describe
+                    traceMsg.addEvent("poi_or_house_num_not_empty", "poi: " + place_name + ", house_num: " + house_num);
+                    return;
+                }
+            } else {
+                traceMsg.addEvent("ner_not_has_describe", "");
+                return;
+            }
+
+        } catch (Exception e) {
+            traceMsg.addEvent("add_ner_describe_exception", CommonUtil.getStackTrace(e));
+        }
+    }
+
+    private void adjustZipcodeByAdmin(PPSchema pp, TraceMsg traceMsg) {
+        try {
+            String  ad1 = pp.getAdmin1().toLowerCase(Locale.ROOT);
+            String  ad2 = pp.getAdmin2().toLowerCase(Locale.ROOT);
+            String  ad3 = pp.getAdmin3().toLowerCase(Locale.ROOT);
+            String key = ad1 + "_" + ad2 + "_" + ad3;
+            String zipcode = filterUtils.ph_admin_zipcode_mapping.getOrDefault(key, "");
+            String oldZipcode = pp.getZipcode();
+            if ("".equals(zipcode)) {
+                traceMsg.addEvent("admin_zipcode_mapping_not_found", "key: " + key);
+                return;
+            }
+            if (zipcode.equals(oldZipcode)) {
+                traceMsg.addEvent("admin_zipcode_mapping_equal", "key: " + key + ", old zipcode: " + oldZipcode + ", new zipcode: " + zipcode);
+            } else {
+                pp.getAdmin_info().setZipcode(new LinkedList<String>(){{add(zipcode);}});
+                traceMsg.addEvent("admin_zipcode_mapping_not_equal", "key: " + key + ", old zipcode: " + oldZipcode + ", new zipcode: " + zipcode);
+                // formatted_address/partial_formatted_address生成
+
+                String oldPfmt = pp.getPartialFormattedAddress(lang_code);
+                String oldFmt = pp.getFormattedAddress(lang_code);
+                Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+                pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+                pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+                pp.getExtra_info().put("zipcode_updated", "old zipcode: " + oldZipcode + ", new zipcode: " + zipcode);
+                if(!oldPfmt.equals(addresses.f1)) {
+                    traceMsg.addEvent("admin_zipcode_mapping_update_pfmt", "old: " + oldPfmt + ", new: " + pp.getPartialFormattedAddress(lang_code));
+                }
+                if (!oldFmt.equals(addresses.f0)) {
+                    traceMsg.addEvent("admin_zipcode_mapping_update_fmt", "old: " + oldFmt + ", new: " + pp.getFormattedAddress(lang_code));
+                }
+
+            }
+        } catch (Exception e) {
+            traceMsg.addEvent("adjust_zipcode_by_admin_exception", CommonUtil.getStackTrace(e));
+        }
+
+        return;
+
+
+    }
+
+    private Map<String,String> getParsedField(Map<String, String> address_component){
+        Map<String,String> result = new HashMap<>();
+        result.put("room_number", CommonUtil.capitalizeVietnamese(address_component.getOrDefault("room_parsed","")));
+        result.put("floor_number",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("floor_parsed","")));
+        result.put("house_number",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("building_parsed","")));
+        result.put("place_name",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("place_name_parsed","")));
+        result.put("street_1",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("street_parsed","")));
+        result.put("area_4",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("block_parsed","")));
+        result.put("area_3",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("zone_parsed","")));
+        result.put("area_2",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("purok_parsed","")));
+        result.put("area_1",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("sub_district_parsed","")));
+        result.put("describe",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("describe_parsed","")));
+        result.put("zipcode",CommonUtil.capitalizeVietnamese(address_component.getOrDefault("zipcode_parsed","")));
+        return result;
+    }
+
+
+    private PPSchema processInterpolation(Map<String, String> address_component, TraceMsg traceMsg) {
+        return null;
+    }
+
+    private PPSchema processGoogle(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        // 全量从information表取
+        if (address_component.containsKey(GetODSContentPH.information)){
+            pp = processInformation(address_component,traceMsg);
+        }
+        // 增量
+        if (address_component.containsKey(Google)){
+            pp = processGoogleInsert(address_component,traceMsg);
+        }
+        return pp;
+    }
+    private PPSchema processSPX(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        //直接填充
+        pp.getAdmin_info().setZipcode(new LinkedList<String>(){{add(address_component.getOrDefault("zipcode",""));}});
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(address_component.getOrDefault("admin_division_1_ods",""));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(address_component.getOrDefault("admin_division_2_ods",""));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(address_component.getOrDefault("admin_division_3_ods",""));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(address_component.getOrDefault("admin_division_4_ods",""));
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+        // ner填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        return pp;
+    }
+
+
+    private PPSchema processUser(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        if (address_component.containsKey(GetODSContentPH.information)){
+            pp = processInformation(address_component,traceMsg);
+        }
+        else {
+            Map<String, String> parsedField = getParsedField(address_component);
+            traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+
+            //直接填充
+            pp.getAdmin_info().setZipcode(new LinkedList<String>(){{add(address_component.getOrDefault("zipcode",""));}});
+            pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(address_component.getOrDefault("admin_division_1_ods",""));
+            pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(address_component.getOrDefault("admin_division_2_ods",""));
+            pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(address_component.getOrDefault("admin_division_3_ods",""));
+            pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(address_component.getOrDefault("admin_division_4_ods",""));
+            pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+            pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+            pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+            pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+            // ner填充
+            pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+            // ner number填充
+            pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+            pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+            pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+            // ner street info填充
+            pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+                {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+            });
+            // ner area info填充
+            pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+                {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+                }});
+            pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+                {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+            });
+            pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+                {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+            });
+            pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+                {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+            });
+            // formatted_address/partial_formatted_address生成
+            Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+            pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+            pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+
+
+
+        }
+        return pp;
+    }
+    private PPSchema processHere(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        if (address_component.containsKey(GetODSContentPH.information)){
+            pp = processInformation(address_component,traceMsg);
+        }
+        return pp;
+    }
+    private PPSchema processTomtom(Map<String, String> address_component, TraceMsg traceMsg) {
+        return null;
+    }
+    private PPSchema processDataMining(Map<String, String> address_component, TraceMsg traceMsg) {
+        return null;
+    }
+
+    private PPSchema processFoody(Map<String, String> address_component, TraceMsg traceMsg) {
+        return null;
+    }
+
+    private PPSchema processInformation(Map<String, String> address_component, TraceMsg traceMsg) {
+        traceMsg.addEvent("ph information source",address_component.get(GetODSContentPH.information));
+        PPSchema pp = new PPSchema();
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        String informationInfo = address_component.get(GetODSContentPH.information);
+        ODSInformationSchema odsInformationSchema = GsonUtil.GsonToBean(informationInfo, ODSInformationSchema.class);
+        // 原始数据填充
+        pp.set_deleted(odsInformationSchema.is_deleted());
+        pp.getAdmin_info().setZipcode(new LinkedList<String>(){{add(odsInformationSchema.getAdmin_info().getZipcode().getValue());}});
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(odsInformationSchema.getAdmin_info().getAdmin_division().getAdmin_division_1().getValue());
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(odsInformationSchema.getAdmin_info().getAdmin_division().getAdmin_division_2().getValue());
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(odsInformationSchema.getAdmin_info().getAdmin_division().getAdmin_division_3().getValue());
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(odsInformationSchema.getAdmin_info().getAdmin_division().getAdmin_division_4().getValue());
+        if (odsInformationSchema.getLocation_info() != null){
+            pp.getLocation_info().getCenter().setLat(odsInformationSchema.getLocation_info().getCenter().getLatitude());
+            pp.getLocation_info().getCenter().setLon(odsInformationSchema.getLocation_info().getCenter().getLongitude());
+            pp.getLocation_info().setGeometry(odsInformationSchema.getLocation_info().getGeometry().getValue());
+        }
+        else {
+            traceMsg.addEvent("information data location_info is null",address_component.get(GetODSContentPH.information));
+            traceMsg.error_code_set.add("LATITUDE OR LONGITUDE IS NULL");
+        }
+
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+        // ner数据填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        return pp;
+    }
+
+    private PPSchema processGoogleInsert(Map<String, String> address_component, TraceMsg traceMsg) {
+        traceMsg.addEvent("ph google insert info",address_component.get(Google));
+        PPSchema pp = new PPSchema();
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        String informationInfo = address_component.get(GetODSContentPH.information);
+        ODSInformationSchema odsInformationSchema = GsonUtil.GsonToBean(informationInfo, ODSInformationSchema.class);
+        // 原始数据填充
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(address_component.get("admin_division_1_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(address_component.get("admin_division_2_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(address_component.get("admin_division_3_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(address_component.get("admin_division_4_rgc"));
+        // ner数据填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        return pp;
+    }
+
+    private PPSchema processRisk(Map<String, String> address_component, TraceMsg traceMsg) {
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        PPSchema pp = new PPSchema();
+
+        //直接填充
+        pp.getAdmin_info().setZipcode(new LinkedList<String>(){{add(address_component.getOrDefault("zipcode",""));}});
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(address_component.getOrDefault("admin_division_1_ods",""));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(address_component.getOrDefault("admin_division_2_ods",""));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(address_component.getOrDefault("admin_division_3_ods",""));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(address_component.getOrDefault("admin_division_4_ods",""));
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+        // ner填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+
+        //原始信息保留
+        pp.getExtra_info().put("order_id",address_component.get("order_id"));
+        pp.getExtra_info().put("receiver_address",address_component.get("receiver_address"));
+
+        return pp;
+
+    }
+
+    private PPSchema processStat(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        String informationInfo = address_component.get(GetODSContentPH.information);
+        ODSInformationSchema odsInformationSchema = GsonUtil.GsonToBean(informationInfo, ODSInformationSchema.class);
+        // 原始数据填充
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+        pp.getAdmin_info().setZipcode(new LinkedList<String>(){{add(address_component.getOrDefault("zipcode",""));}});
+
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+
+        String ad1="", ad2 = "", ad3="", ad4="";
+        String ad1Tmp = address_component.getOrDefault("admin_division_1_ods", "");
+        if (ad1Tmp.length() > 0) {
+            ad1 = address_component.get("admin_division_1_ods");
+            ad2 = address_component.get("admin_division_2_ods");
+            ad3 = address_component.get("admin_division_3_ods");
+            ad4 = address_component.get("admin_division_4_ods");
+        } else {
+            ad1 = address_component.get("admin_division_1_rgc");
+            ad2 = address_component.get("admin_division_2_rgc");
+            ad3 = address_component.get("admin_division_3_rgc");
+            ad4 = address_component.get("admin_division_4_rgc");
+        }
+
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(ad1);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(ad2);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(ad3);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(ad4);
+        // ner数据填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        return pp;
+    }
+
+    private PPSchema processPoiPlatform(InputMessage inputMessage, Map<String, String> address_component, TraceMsg traceMsg) {
+        ODSPoiPlatformSchema ods = GsonUtil.GsonToBean(inputMessage.getOds_content(), ODSPoiPlatformSchema.class);
+        if (AccessUtil.PoiPlatformOperationDelete.equals(ods.getType())
+                || PoiPlatformOperationUndelete.equals(ods.getType())) {
+// 对poi的delete、undelete, 直接复制index的关键信息到pp
+            traceMsg.addEvent("fill_pp_from_index", "for poi delete/undelete");
+            String index_id = ods.getIndex_id();
+            IndexSchema index = PPHbase.getIndex(index_id, inputMessage.getRegion(), traceMsg);
+            String indexJson = GsonUtil.BeanToJson(index);
+            PPSchema pp = GsonUtil.GsonToBean(indexJson, PPSchema.class);
+            switch (ods.getType()) {
+                case PoiPlatformOperationDelete:
+                    if (pp.is_deleted()) {
+                        traceMsg.addEvent("index_is_deleted_already", "no need to delete");
+                    }
+                    pp.set_deleted(true);
+                    break;
+                case PoiPlatformOperationUndelete:
+                    if (!pp.is_deleted()) {
+                        traceMsg.addEvent("index_is_not_deleted_already", "no need to undelete");
+                    }
+                    pp.set_deleted(false);
+                    break;
+            }
+            return pp;
+        }
+
+        PPSchema pp = new PPSchema();
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        // 原始数据填充
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+
+        String ad1="", ad2 = "", ad3="", ad4="";
+        ad1 = address_component.get("admin_division_1_ods");
+        ad2 = address_component.get("admin_division_2_ods");
+        ad3 = address_component.get("admin_division_3_ods");
+        ad4 = address_component.get("admin_division_4_ods");
+
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(ad1);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(ad2);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(ad3);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(ad4);
+        // ner数据填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        if (address_component.getOrDefault("use_address_as_fmt", "no").toLowerCase(Locale.ROOT).equals("yes")) {
+            GenerateFmt.updatePpAddress(pp, address_component, lang_code, traceMsg);
+        }
+        String polygon = ods.getPolygon();
+        if (!polygon.equals("")) {
+            pp.getExtra_info().put("polygon", polygon);
+        }
+        return pp;
+    }
+    private PPSchema processWaze(Map<String, String> address_component, TraceMsg traceMsg) {
+        PPSchema pp = new PPSchema();
+        pp.getCommon_info().setSource_name(Waze);
+        Map<String, String> parsedField = getParsedField(address_component);
+        traceMsg.addEvent("fillpp ner parsedField",parsedField.toString());
+        // 原始数据填充
+        pp.getLocation_info().getCenter().setLat(Double.parseDouble(address_component.getOrDefault("latitude","0.0")));
+        pp.getLocation_info().getCenter().setLon(Double.parseDouble(address_component.getOrDefault("longitude","0.0")));
+        pp.getAddress_info().getRaw_address().add(new InfoSchema.AddressInfo.Value(address_component.get("raw_address"),lang_code));
+
+        pp.getAdmin_info().getAdmin_division().setRegion(Region.PH);
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_1().setValue(address_component.get("admin_division_1_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_2().setValue(address_component.get("admin_division_2_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_3().setValue(address_component.get("admin_division_3_rgc"));
+        pp.getAdmin_info().getAdmin_division().getAdmin_division_4().setValue(address_component.get("admin_division_4_rgc"));
+        // ner数据填充
+        pp.getPoi_info().getName_info().setName(new HashMap<String,String>(){{put(lang_code,parsedField.get("place_name"));}});
+        // ner number填充
+        pp.getAddress_info().getAddress_component().setRoom_number(parsedField.get("room_number"));
+        pp.getAddress_info().getAddress_component().setFloor_number(parsedField.get("floor_number"));
+        pp.getAddress_info().getAddress_component().setHouse_number(parsedField.get("house_number"));
+        // ner street info填充
+        pp.getAddress_info().getAddress_component().getStreet_info().put("street_1",new HashMap<String,InfoSchema.AddressInfo.AddressComponent.StreetValue>(){
+            {put(lang_code, new InfoSchema.AddressInfo.AddressComponent.StreetValue(parsedField.get("street_1"),lang_code,"",ph_street_1_tag));}
+        });
+        // ner area info填充
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_1",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_1"),lang_code,ph_area_1_tag));
+            }});
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_2",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_2"),lang_code,ph_area_2_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_3",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_3"),lang_code,ph_area_3_tag));}
+        });
+        pp.getAddress_info().getAddress_component().getArea_info().put("area_4",new HashMap<String, InfoSchema.AddressInfo.AddressComponent.AreaValue>(){
+            {put(lang_code,new InfoSchema.AddressInfo.AddressComponent.AreaValue(parsedField.get("area_4"),lang_code,ph_area_4_tag));}
+        });
+        // formatted_address/partial_formatted_address生成
+        Tuple2<String, String> addresses = GenerateFmt.generateFmt(pp);
+        pp.getAddress_info().getFormatted_address().put(lang_code,addresses.f0);
+        pp.getAddress_info().getPartial_formatted_address().put(lang_code,addresses.f1);
+        return pp;
+    }
+
+}

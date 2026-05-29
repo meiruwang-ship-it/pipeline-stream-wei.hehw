@@ -1,0 +1,27 @@
+{
+  "producer": "control",
+  "message_type": "aggregate",
+  "pp_id": "abc123",
+  "send_time": 123456,
+  "debug_info": {
+    "trace_id": "tid_123"
+  },
+  "standard_info": {
+
+  },
+  "control_info": {
+    "ControlAggregateSchema": {
+      "pp_id": "ppid_123",
+      "reverse_index_ids": [
+        "index_1",
+        "index_2"
+      ]
+    },
+    "firstControlFussionSchema": {
+
+    }
+  },
+  "aggregate_info": {
+
+  }
+}

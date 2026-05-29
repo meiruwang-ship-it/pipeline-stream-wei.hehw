@@ -1,0 +1,577 @@
+version: 1
+generated_from_repo_state: "2026-05-21"
+purpose: >
+  Machine-readable registry for region-level HBase -> Hive sync, parse,
+  id-mapping, and search backup chains. Use this as the source of truth for
+  monitoring, completeness checks, and future task orchestration.
+
+defaults:
+  project_code: map_poi
+  environment: prod
+  scheduler_type: datasuite_studio
+  business_date_convention:
+    today: "${RUN_DATE}"
+    grass_date: "${RUN_DATE_MINUS_1}"
+    scheduler_instance_suffix: "${RUN_DATE_YYYYMMDD}_DAY_1"
+
+schema_notes:
+  - "Keep this file machine-readable. Avoid prose-heavy comments in chain bodies."
+  - "One region can have one or more chains."
+  - "Each chain should be independently controllable."
+  - "Tasks are ordered execution units. output_markers drive downstream readiness."
+  - "Preferred group ids are hbase_sync, base_parse, and derived_outputs."
+
+chains:
+  - chain_id: sg_full_backup
+    region: SG
+    display_name: "SG full HBase-Hive backup chain"
+    description: >
+      Full SG backup chain covering Data Hub HBase->Hive sync tasks,
+      downstream parse tasks, ID-mapping generation, and search-table generation.
+    enabled: true
+    chain_type: full_backup
+    monitor_entry_doc: docs/runbooks/sg-hbase-hive-backup-monitor.md
+    reference_doc: docs/runbooks/references/sg-hbase-hive-backup-tasks.md
+
+    task_groups:
+      - group_id: hbase_sync
+        display_name: "HBase to Hive sync"
+        complete_when: all_success
+        notes:
+          - "This group tracks the seven SG Data Hub batch sync tasks observed in the ingestion page."
+          - "These are HBase -> Hive sync tasks only; parse tasks are tracked in base_parse."
+        tasks:
+          - task_id: "371960"
+            task_name: ods_pipeline_index2index_relationship_daily_sg
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_index2index_relationship_daily_sg&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_index2index_relationship_daily_sg
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_index2index_relationship_daily_sg
+            task_role: hbase_sync
+
+          - task_id: "371958"
+            task_name: ods_pipeline_index2pps_relationship_daily_sg
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_index2pps_relationship_daily_sg&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_index2pps_relationship_daily_sg
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_index2pps_relationship_daily_sg
+            task_role: hbase_sync
+
+          - task_id: "371957"
+            task_name: ods_pipeline_pp2reverseindexids_relationship_daily_sg
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_pp2reverseindexids_relationship_daily_sg&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_pp2reverseindexids_relationship_daily_sg
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_pp2reverseindexids_relationship_daily_sg
+            task_role: hbase_sync
+
+          - task_id: "371952"
+            task_name: ods_pipeline_pp2index_relationship_daily_sg
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_pp2index_relationship_daily_sg&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_pp2index_relationship_daily_sg
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_pp2index_relationship_daily_sg
+            task_role: hbase_sync
+
+          - task_id: "371937"
+            task_name: dwd_map_poi__pp_layer_d_sg
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=dwd_map_poi__pp_layer_d_sg&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.dwd_map_poi__pp_layer_d_sg
+            outputs:
+              hive_tables:
+                - map_poi.dwd_map_poi__pp_layer_d_sg
+            task_role: hbase_sync
+
+          - task_id: "371936"
+            task_name: app_map_poi__index_d_sg
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=app_map_poi__index_d_sg&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.app_map_poi__index_d_sg
+            outputs:
+              hive_tables:
+                - map_poi.app_map_poi__index_d_sg
+            task_role: hbase_sync
+
+          - task_id: "371932"
+            task_name: tmp_pipeline_ods2pp_relationship_daily_sg
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=tmp_pipeline_ods2pp_relationship_daily_sg&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.tmp_pipeline_ods2pp_relationship_daily_sg
+            outputs:
+              hive_tables:
+                - map_poi.tmp_pipeline_ods2pp_relationship_daily_sg
+            task_role: hbase_sync
+
+      - group_id: base_parse
+        display_name: "PP/Index and relationship parse"
+        complete_when: all_success
+        tasks:
+          - task_name: hbase2hive_ods2pp_etl_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship_sg/Data Processing/
+            scheduler_code: map_poi.studio_9864284
+            main_resource: prod_hbase2hive_ods2pp_etl_br.py
+            args:
+              dataflowid: "10114323"
+            input_markers:
+              - map_poi.tmp_pipeline_ods2pp_relationship_daily_sg
+            output_markers:
+              - map_poi.dwd_pipeline_ods2pp_sg_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_ods2pp_sg_relationship_daily
+            task_role: base_parse
+
+          - task_name: index2index_table_etl_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship_sg/Data Processing/
+            scheduler_code: map_poi.studio_9864285
+            main_resource: prod_hbase2hive_index2index_etl_br.py
+            args:
+              dataflowid: "10114321"
+            input_markers:
+              - map_poi.ods_pipeline_index2index_relationship_daily_sg
+            output_markers:
+              - map_poi.dwd_pipeline_index2index_sg_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_index2index_sg_relationship_daily
+            task_role: base_parse
+
+          - task_name: index2pps_table_etl_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship_sg/Data Processing/
+            scheduler_code: map_poi.studio_9864286
+            main_resource: prod_hbase2hive_index2pps_etl_br.py
+            args:
+              dataflowid: "10114322"
+            input_markers:
+              - map_poi.ods_pipeline_index2pps_relationship_daily_sg
+            output_markers:
+              - map_poi.dwd_pipeline_index2pps_sg_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_index2pps_sg_relationship_daily
+            task_role: base_parse
+
+          - task_name: pp2index_table_etl_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship_sg/Data Processing/
+            scheduler_code: map_poi.studio_9864287
+            main_resource: prod_hbase2hive_pp2index_etl_br.py
+            args:
+              dataflowid: "10114324"
+            input_markers:
+              - map_poi.ods_pipeline_pp2index_relationship_daily_sg
+            output_markers:
+              - map_poi.dwd_pipeline_pp2index_sg_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_pp2index_sg_relationship_daily
+            task_role: base_parse
+
+          - task_name: pp2reverseindexids_table_etl_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship_sg/Data Processing/
+            scheduler_code: map_poi.studio_9864288
+            main_resource: prod_hbase2hive_pp2reverseindexids_etl_br.py
+            args:
+              dataflowid: "10114325"
+            input_markers:
+              - map_poi.ods_pipeline_pp2reverseindexids_relationship_daily_sg
+            output_markers:
+              - map_poi.dwd_pipeline_pp2reverseindexids_sg_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_pp2reverseindexids_sg_relationship_daily
+            task_role: base_parse
+
+          - task_name: parse_index_hbase2hive_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/pp_and_index_sg/Data Processing/
+            scheduler_code: map_poi.studio_9866716
+            main_resource: parse_index_hbase2hive_br.py
+            args:
+              dataflowid: "10114287"
+            input_markers:
+              - map_poi.app_map_poi__index_d_sg
+            output_markers:
+              - map_poi.app_pipeline_parse_map_poi__index_d.region=SG
+            outputs:
+              hive_tables:
+                - map_poi.app_pipeline_parse_map_poi__index_d
+            task_role: base_parse
+
+          - task_name: parse_pp_hbase2hive_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/pp_and_index_sg/Data Processing/
+            scheduler_code: map_poi.studio_9866715
+            main_resource: parse_pp_hbase2hive_br.py
+            args:
+              dataflowid: "10114286"
+            input_markers:
+              - map_poi.dwd_map_poi__pp_layer_d_sg
+            output_markers:
+              - map_poi.app_pipeline_parse_map_poi__pp_layer_d.region=SG
+            outputs:
+              hive_tables:
+                - map_poi.app_pipeline_parse_map_poi__pp_layer_d
+            task_role: base_parse
+
+      - group_id: derived_outputs
+        display_name: "Derived output tables"
+        complete_when: all_success
+        tasks:
+          - task_name: ods_pp_index_joinetl_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/pipeline_etl_sg/Data Processing/
+            scheduler_code: map_poi.studio_9866778
+            main_resource: ods_pp_indx_join_etl_all.py
+            input_markers:
+              - map_poi.app_pipeline_parse_map_poi__pp_layer_d.region=sg
+              - map_poi.dwd_pipeline_ods2pp_sg_relationship_daily
+              - map_poi.dwd_pipeline_pp2index_sg_relationship_daily
+            output_markers:
+              - map_poi.dwd_pipeline_id_mapping_daily.region=SG
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_id_mapping_daily
+            task_role: id_mapping
+            terminal_output: false
+
+          - task_name: pipeline_to_search_sg
+            scheduler_path: //Workflows/pipeline_hbase2hive/pipeline_etl_sg/Data Processing/
+            scheduler_code: map_poi.studio_9866779
+            main_resource: pipeline_to_search_all.py
+            input_markers:
+              - map_poi.app_pipeline_parse_map_poi__index_d.region=sg
+            output_markers:
+              - map_poi.app_pipeline_to_search_daily.region=SG
+            outputs:
+              hive_tables:
+                - map_poi.app_pipeline_to_search_daily
+            task_role: search_output
+            terminal_output: true
+
+    chain_outputs:
+      required_markers:
+        - map_poi.dwd_pipeline_id_mapping_daily.region=SG
+        - map_poi.app_pipeline_to_search_daily.region=SG
+      required_tables:
+        - map_poi.dwd_pipeline_id_mapping_daily
+        - map_poi.app_pipeline_to_search_daily
+
+    logical_tables:
+      relationship_tables:
+        - logical_name: ods2pp
+          hive_table: map_poi.dwd_pipeline_ods2pp_sg_relationship_daily
+          producer_task: hbase2hive_ods2pp_etl_sg
+        - logical_name: index2index
+          hive_table: map_poi.dwd_pipeline_index2index_sg_relationship_daily
+          producer_task: index2index_table_etl_sg
+        - logical_name: index2pps
+          hive_table: map_poi.dwd_pipeline_index2pps_sg_relationship_daily
+          producer_task: index2pps_table_etl_sg
+        - logical_name: pp2index
+          hive_table: map_poi.dwd_pipeline_pp2index_sg_relationship_daily
+          producer_task: pp2index_table_etl_sg
+        - logical_name: pp2reverseindexids
+          hive_table: map_poi.dwd_pipeline_pp2reverseindexids_sg_relationship_daily
+          producer_task: pp2reverseindexids_table_etl_sg
+      parsed_tables:
+        - logical_name: parsed_pp
+          hive_table: map_poi.app_pipeline_parse_map_poi__pp_layer_d
+          producer_task: parse_pp_hbase2hive_sg
+          region_partition: SG
+        - logical_name: parsed_index
+          hive_table: map_poi.app_pipeline_parse_map_poi__index_d
+          producer_task: parse_index_hbase2hive_sg
+          region_partition: SG
+      final_tables:
+        - logical_name: id_mapping
+          hive_table: map_poi.dwd_pipeline_id_mapping_daily
+          producer_task: ods_pp_index_joinetl_sg
+          region_partition: SG
+        - logical_name: pipeline_to_search
+          hive_table: map_poi.app_pipeline_to_search_daily
+          producer_task: pipeline_to_search_sg
+          region_partition: SG
+
+  - chain_id: sg_llm_hbase_sync
+    region: SG_LLM
+    display_name: "SG_LLM HBase-Hive sync chain"
+    description: >
+      SG_LLM HBase->Hive chain covering the seven generic sync tasks and
+      seven downstream parse tasks for relationship, PP, and Index data, plus
+      id-mapping and distribution-table generation.
+    enabled: true
+    chain_type: hbase_sync_parse
+    reference_doc: docs/runbooks/references/sg-llm-hbase-tasks.md
+
+    task_groups:
+      - group_id: hbase_sync
+        display_name: "HBase to Hive sync"
+        complete_when: all_success
+        notes:
+          - "This chain is SG_LLM-specific and should not be merged with the SG region-suffixed chain."
+          - "All tasks use Source Type=HBase, Destination Type=Hive, Source IDC Region=SG, and Destination IDC Region=SG."
+        tasks:
+          - task_id: "139062"
+            task_name: ods_pipeline_index2index_relationship_daily
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_index2index_relationship_daily&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_index2index_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_index2index_relationship_daily
+            task_role: hbase_sync
+
+          - task_id: "138689"
+            task_name: ods_pipeline_index2pps_relationship_daily
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_index2pps_relationship_daily&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_index2pps_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_index2pps_relationship_daily
+            task_role: hbase_sync
+
+          - task_id: "138729"
+            task_name: ods_pipeline_pp2reverseindexids_relationship_daily
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_pp2reverseindexids_relationship_daily&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_pp2reverseindexids_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_pp2reverseindexids_relationship_daily
+            task_role: hbase_sync
+
+          - task_id: "137955"
+            task_name: ods_pipeline_pp2index_relationship_daily
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=ods_pipeline_pp2index_relationship_daily&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.ods_pipeline_pp2index_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.ods_pipeline_pp2index_relationship_daily
+            task_role: hbase_sync
+
+          - task_id: "135202"
+            task_name: dwd_map_poi__pp_layer_d
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=dwd_map_poi__pp_layer_d&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.dwd_map_poi__pp_layer_d
+            outputs:
+              hive_tables:
+                - map_poi.dwd_map_poi__pp_layer_d
+            task_role: hbase_sync
+
+          - task_id: "135201"
+            task_name: app_map_poi__index_d
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=app_map_poi__index_d&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.app_map_poi__index_d
+            outputs:
+              hive_tables:
+                - map_poi.app_map_poi__index_d
+            task_role: hbase_sync
+
+          - task_id: "139258"
+            task_name: tmp_pipeline_ods2pp_relationship_daily
+            task_url: https://datasuite.shopee.io/datahub/normal/ingestion?keywords=tmp_pipeline_ods2pp_relationship_daily&showDrawer=false&ingestionType=BATCH&project_code=map_poi
+            source_type: HBase
+            destination_type: Hive
+            source_idc_region: SG
+            destination_idc_region: SG
+            output_markers:
+              - map_poi.tmp_pipeline_ods2pp_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.tmp_pipeline_ods2pp_relationship_daily
+            task_role: hbase_sync
+
+      - group_id: base_parse
+        display_name: "PP/Index and relationship parse"
+        complete_when: all_success
+        notes:
+          - "These are SG_LLM generic parse tasks under pipeline_hbase2hive, without region suffixes in task names."
+          - "They consume the generic HBase->Hive sync tables and produce default parse tables."
+        tasks:
+          - task_name: hbase2hive_ods2pp_etl
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship/Data Processing/
+            input_markers:
+              - map_poi.tmp_pipeline_ods2pp_relationship_daily
+            output_markers:
+              - map_poi.dwd_pipeline_ods2pp_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_ods2pp_relationship_daily
+            task_role: base_parse
+
+          - task_name: index2index_table_etl
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship/Data Processing/
+            input_markers:
+              - map_poi.ods_pipeline_index2index_relationship_daily
+            output_markers:
+              - map_poi.dwd_pipeline_index2index_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_index2index_relationship_daily
+            task_role: base_parse
+
+          - task_name: index2pps_table_etl
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship/Data Processing/
+            input_markers:
+              - map_poi.ods_pipeline_index2pps_relationship_daily
+            output_markers:
+              - map_poi.dwd_pipeline_index2pps_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_index2pps_relationship_daily
+            task_role: base_parse
+
+          - task_name: pp2index_table_etl
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship/Data Processing/
+            input_markers:
+              - map_poi.ods_pipeline_pp2index_relationship_daily
+            output_markers:
+              - map_poi.dwd_pipeline_pp2index_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_pp2index_relationship_daily
+            task_role: base_parse
+
+          - task_name: pp2reverseindexids_table_etl
+            scheduler_path: //Workflows/pipeline_hbase2hive/hbase2hive_relationship/Data Processing/
+            input_markers:
+              - map_poi.ods_pipeline_pp2reverseindexids_relationship_daily
+            output_markers:
+              - map_poi.dwd_pipeline_pp2reverseindexids_relationship_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_pp2reverseindexids_relationship_daily
+            task_role: base_parse
+
+          - task_name: parse_index_hbase2hive
+            scheduler_path: //Workflows/pipeline_hbase2hive/pp_and_index/Data Processing/
+            input_markers:
+              - map_poi.app_map_poi__index_d
+            output_markers:
+              - map_poi.app_pipeline_parse_map_poi__index_d
+            outputs:
+              hive_tables:
+                - map_poi.app_pipeline_parse_map_poi__index_d
+            task_role: base_parse
+
+          - task_name: parse_pp_hbase2hive
+            scheduler_path: //Workflows/pipeline_hbase2hive/pp_and_index/Data Processing/
+            input_markers:
+              - map_poi.dwd_map_poi__pp_layer_d
+            output_markers:
+              - map_poi.app_pipeline_parse_map_poi__pp_layer_d
+            outputs:
+              hive_tables:
+                - map_poi.app_pipeline_parse_map_poi__pp_layer_d
+            task_role: base_parse
+
+      - group_id: derived_outputs
+        display_name: "ID mapping and distribution tables"
+        complete_when: all_success
+        notes:
+          - "These are SG_LLM generic derived-output tasks under pipeline_hbase2hive/pipeline_etl."
+        tasks:
+          - task_name: ods_pp_index_joinetl
+            scheduler_path: //Workflows/pipeline_hbase2hive/pipeline_etl/Data Processing/
+            input_markers:
+              - map_poi.app_pipeline_parse_map_poi__pp_layer_d
+              - map_poi.dwd_pipeline_ods2pp_relationship_daily
+              - map_poi.dwd_pipeline_pp2index_relationship_daily
+            output_markers:
+              - map_poi.dwd_pipeline_id_mapping_daily
+            outputs:
+              hive_tables:
+                - map_poi.dwd_pipeline_id_mapping_daily
+            task_role: id_mapping
+
+          - task_name: pipeline_to_search
+            scheduler_path: //Workflows/pipeline_hbase2hive/pipeline_etl/Data Processing/
+            input_markers:
+              - map_poi.app_pipeline_parse_map_poi__index_d
+            output_markers:
+              - map_poi.app_pipeline_to_search_daily
+            outputs:
+              hive_tables:
+                - map_poi.app_pipeline_to_search_daily
+            task_role: search_output
+
+    chain_outputs:
+      required_tables:
+        - map_poi.ods_pipeline_index2index_relationship_daily
+        - map_poi.ods_pipeline_index2pps_relationship_daily
+        - map_poi.ods_pipeline_pp2reverseindexids_relationship_daily
+        - map_poi.ods_pipeline_pp2index_relationship_daily
+        - map_poi.dwd_map_poi__pp_layer_d
+        - map_poi.app_map_poi__index_d
+        - map_poi.tmp_pipeline_ods2pp_relationship_daily
+        - map_poi.dwd_pipeline_index2index_relationship_daily
+        - map_poi.dwd_pipeline_index2pps_relationship_daily
+        - map_poi.dwd_pipeline_pp2reverseindexids_relationship_daily
+        - map_poi.dwd_pipeline_pp2index_relationship_daily
+        - map_poi.dwd_pipeline_ods2pp_relationship_daily
+        - map_poi.app_pipeline_parse_map_poi__index_d
+        - map_poi.app_pipeline_parse_map_poi__pp_layer_d
+        - map_poi.dwd_pipeline_id_mapping_daily
+        - map_poi.app_pipeline_to_search_daily

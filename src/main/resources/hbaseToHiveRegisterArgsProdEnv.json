@@ -1,0 +1,46 @@
+[
+  {
+    "taskId": "135201",
+    "project": "map_poi",
+    "owner": "wei.hehw@shopee.com",
+    "hbaseEnvironment": "production",
+    "hbaseTableName": "MAP:map_poi__index",
+    "hbaseTableColumnsMap": {
+      "s:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "id:STRING",
+    "hiveSchemaName": "map_poi",
+    "hiveTableName": "app_map_poi__index_d",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  },
+  {
+    "taskId": "135202",
+    "project": "map_poi",
+    "owner": "wei.hehw@shopee.com",
+    "hbaseEnvironment": "production",
+    "hbaseTableName": "MAP:map_poi__pp_layer",
+    "hbaseTableColumnsMap": {
+      "s:info": "STRING"
+    },
+    "hbaseRowKeyOriginalName": "id:STRING",
+    "hiveSchemaName": "map_poi",
+    "hiveTableName": "dwd_map_poi__pp_layer_d",
+    "hiveRetentionDays": 0,
+    "inputMarker": null,
+    "updateFrequency": "DAILY",
+    "scheduleTime": "00:30",
+    "taskPermanent": true,
+    "importanceLevel": false,
+    "sla": null,
+    "retryTimes": 5,
+    "retryPeriodSeconds": 5
+  }
+]

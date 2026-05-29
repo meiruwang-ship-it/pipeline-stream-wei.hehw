@@ -1,0 +1,351 @@
+[
+  {
+    "code": "40",
+    "name": "Business-level",
+    "level": 1,
+    "details": [
+      {
+        "code": "03",
+        "name": "Financial services",
+        "level": 2,
+        "details": [
+          {
+            "code": "002",
+            "name": "Bank",
+            "level": 3,
+            "details": [
+              {
+                "code": "001",
+                "name": "Islamic banks",
+                "level": 4,
+                "keywords": [
+                  "bri syariah",
+                  "bni syariah",
+                  "mandiri syariah",
+                  "syariah",
+                  "bank syariah"
+                ]
+              },
+              {
+                "code": "002",
+                "name": "State banks",
+                "level": 4,
+                "keywords": [
+                  "bri",
+                  "bank bri",
+                  "bni",
+                  "bank bni",
+                  "mandiri",
+                  "bank mandiri",
+                  "btn",
+                  "bank btn"
+                ]
+              },
+              {
+                "code": "003",
+                "name": "Private banks",
+                "level": 4,
+                "keywords": [
+                  "bca",
+                  "bank bca",
+                  "btpn",
+                  "bank btpn",
+                  "cimb niaga",
+                  "bank mega",
+                  "bank permata"
+                ]
+              },
+              {
+                "code": "004",
+                "name": "Foreign banks",
+                "level": 4,
+                "keywords": [
+                  "bank uob'",
+                  "standard chartered",
+                  "citibank",
+                  "MUFG bank",
+                  "Bank of china",
+                  "bank OCBC",
+                  "bank DBS",
+                  "bank of america"
+                ]
+              },
+              {
+                "code": "005",
+                "name": "Regional banks",
+                "level": 4,
+                "keywords": [
+                  "Bank BPD Bali",
+                  "Bank BPD DIY",
+                  "Bank Banten",
+                  "Bank Bengkulu",
+                  "Bank BJB",
+                  "Bank DKI",
+                  "Bank Jambi",
+                  "Bank Jateng",
+                  "Bank Jatim",
+                  "Bank Kalbar",
+                  "Bank Kalsel",
+                  "Bank Kalteng",
+                  "Bank Kaltimtara",
+                  "Bank Lampung",
+                  "Bank Maluku Malut",
+                  "Bank Nagari",
+                  "Bank NTT",
+                  "Bank Papua",
+                  "Bank Riau Kepri",
+                  "Bank Sulselbar",
+                  "Bank Sulteng",
+                  "Bank Sultra",
+                  "Bank BSG",
+                  "Bank Sumsel Babel",
+                  "Bank Sumut"
+                ]
+              },
+              {
+                "code": "006",
+                "name": "Other banks",
+                "level": 4,
+                "keywords": [
+                  "bank"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "07",
+        "name": "Consumer goods",
+        "level": 2,
+        "details": [
+          {
+            "code": "002",
+            "name": "Grocery",
+            "level": 3,
+            "details": [
+              {
+                "code": "001",
+                "name": "Convenience store",
+                "level": 4,
+                "keywords": [
+                  "Indomaret",
+                  "Alfamart",
+                  "Alfa Express",
+                  "Circle K",
+                  "Family Mart",
+                  "Lawson",
+                  "7-Eleven",
+                  "mini mart"
+                ]
+              },
+              {
+                "code": "002",
+                "name": "Supermarket",
+                "level": 4,
+                "keywords": [
+                  "Alfa midi",
+                  "Farmers Market",
+                  "Transmart",
+                  "Carrefour",
+                  "The Foodhall",
+                  "Foodmart",
+                  "Indogrosir",
+                  "Kem Chicks",
+                  "Lotte Mart",
+                  "Superindo",
+                  "Total Buah Segar",
+                  "Ranch Market",
+                  "Papaya Fresh Gallery",
+                  "Prima Freshmart",
+                  "Hypermarket",
+                  "Hypermart",
+                  "supermart"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "30",
+    "name": "",
+    "level": 1,
+    "details": [
+      {
+        "code": "03",
+        "name": "Healthcare",
+        "level": 2,
+        "details": [
+          {
+            "code": "001",
+            "name": "Hospital",
+            "level": 3,
+            "details": [
+              {
+                "code": "001",
+                "name": "Government hospital",
+                "level": 4,
+                "keywords": [
+                  "RSUD Sibuhuan",
+                  "RSUD TUAN RONDAHAIM",
+                  "RSUD TAPAN",
+                  "RSUD Teluk Kuantan",
+                  "RSU Noongan",
+                  "RSUD Tengku Sulung",
+                  "RSUD KABUPATEN KEPULAUAN MERANTI",
+                  "RSUD Nurdin Hamzah",
+                  "RSUD Talang Ubi",
+                  "RSU Lahat",
+                  "RSUD Lagita",
+                  "RSUD Kaur",
+                  "RSUD Lebong",
+                  "RSU May Jen HM Ryacudu",
+                  "RSUD Mesuji",
+                  "RSUD Natuna",
+                  "RSUD Dabo",
+                  "RSUD Encik Mariyam",
+                  "RSUD PAMEUNGPEUK KAB. GARUT",
+                  "RSUD Ngimbang",
+                  "RSUD Awet Muda Narmada",
+                  "RS Penyangga Perbatasan Betun",
+                  "RSU Bajawa",
+                  "RSU Sambas",
+                  "RSU Pemangkat",
+                  "RSU Dr Rubini Mempawah",
+                  "RSUD Kab.Sekadau",
+                  "RUMAH SAKIT UMUM DAERAH SULTAN MUHAMMAD JAMALUDIN 1",
+                  "RSUD Kuala Pembuang",
+                  "RSUD MAS AMSYAR KASONGAN",
+                  "RSUD Kotabaru",
+                  "RSUD H Damanhuri Barabai",
+                  "RSUD Malinau",
+                  "rumah sakit gerbang sehat mahulu",
+                  "RSUD TRIKORA SALAKAN",
+                  "RSUD Poso",
+                  "RSUD RAJA TOMBOLOTUTU",
+                  "RSUD Kab.Konawe Utara",
+                  "RSUD Kab.Seram Bagian Timur",
+                  "RSUD Besuki Situbondo",
+                  "RS PRATAMA GEMA SANTI NUSA PENIDA",
+                  "RS PRATAMA GIRI EMAS",
+                  "RS BERGERAK SUMBA TENGAH",
+                  "RSU Lubuk Basung",
+                  "rsud",
+                  "rsup",
+                  "rs umum daerah",
+                  "rs umum pusat"
+                ]
+              },
+              {
+                "code": "002",
+                "name": "Private general hospital",
+                "level": 4,
+                "keywords": [
+                  "rs siloam",
+                  "rs mitra",
+                  "rs ciputra",
+                  "rs pelni",
+                  "rsu bunda",
+                  "rs atma jaya",
+                  "rs pondok indah",
+                  "rsu jakarta medistra",
+                  "rs abdi waluyo",
+                  "rs bhakti mulia",
+                  "rs pluit",
+                  "rs pusat pertamina",
+                  "rs husada"
+                ]
+              },
+              {
+                "code": "003",
+                "name": "Private specialist hospital",
+                "level": 4,
+                "keywords": [
+                  "rs khusus",
+                  "rsk",
+                  "rsia",
+                  "rs mata",
+                  "rs jantung"
+                ]
+              },
+              {
+                "code": "004",
+                "name": "Other hospital",
+                "level": 4,
+                "keywords": [
+                  "rs"
+                ]
+              }
+            ]
+          },
+          {
+            "code": "006",
+            "name": "Pharmacy",
+            "level": 3,
+            "details": [
+              {
+                "code": "001",
+                "name": "Pharmacy",
+                "level": 4,
+                "keywords": [
+                  "apotek",
+                  "apotik",
+                  "toko obat"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "06",
+        "name": "Places of worship",
+        "level": 2,
+        "details": [
+          {
+            "code": "001",
+            "name": "Mosque",
+            "level": 3,
+            "details": [
+              {
+                "code": "001",
+                "name": "Mosque",
+                "level": 4,
+                "keywords": [
+                  "mesjid",
+                  "masjid"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "13",
+        "name": "Commercial",
+        "level": 2,
+        "details": [
+          {
+            "code": "001",
+            "name": "Shopping mall",
+            "level": 3,
+            "details": [
+              {
+                "code": "001",
+                "name": "Shopping mall",
+                "level": 4,
+                "keywords": [
+                  "mall",
+                  "mal"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
